@@ -249,3 +249,36 @@
 @media(max-width:620px) {.governance-strip {grid-template-columns:1fr}}
 .rulithane-page:not(.demo-ready) .screen-flow {display:none}
 .rulithane-page:not(.demo-ready) .screen-next {display:none}
+
+/* Conversion-oriented product presentation; product UI is deliberately
+   distinct from the corporate Blackfire marketing chrome. */
+.sales-hero{padding:65px 0 56px;background:radial-gradient(ellipse at 85% 20%,#1e3036 0,transparent 52%),#111416}
+.sales-hero-grid{display:grid;grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr);gap:44px;align-items:center}
+.sales-hero h1{font-size:clamp(36px,4.5vw,62px);line-height:1.02;letter-spacing:-.047em;margin:22px 0 12px}
+.sales-hero-accent{color:#e4c78e;font-size:clamp(20px,2.4vw,32px);line-height:1.15;font-weight:700;letter-spacing:-.025em;margin:0 0 20px}
+.sales-hero .hero-description{font-size:17px;line-height:1.6;margin:0 0 18px}
+.sales-hero .product-wordmark{color:#f0dfbc}
+.sales-compare{display:grid;grid-template-columns:1fr 40px 1fr;gap:12px;align-items:center;margin:28px 0}
+.sales-before,.sales-after{height:100%;padding:25px;border:1px solid #52585e;border-radius:10px;background:#1a2024}
+.sales-after{border-color:#a48c56;background:linear-gradient(135deg,#1d3136,#162526)}
+.sales-before h3,.sales-after h3{font-size:21px;margin-bottom:15px}
+.sales-compare ul,.sales-availability ul{padding-left:20px;margin:0;color:#c5cdd2;line-height:1.6}
+.sales-compare li,.sales-availability li{margin:10px 0}
+.sales-before li::marker{color:#b69889}.sales-after li::marker,.sales-availability li::marker{color:#c7a66a}
+.sales-compare-arrow{color:#c7a66a;font-size:28px;text-align:center}
+.sales-demo-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;border:1px solid #46525a;background:#19242b;border-radius:9px;padding:22px 25px}
+.sales-demo-cta h3{font-size:20px;margin:0 0 7px}.sales-demo-cta p{margin:0;color:#c0c9ce;line-height:1.5}.sales-demo-cta .button{flex:none}
+.sales-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch}
+.sales-flow article{border:1px solid #3c474e;border-radius:8px;padding:19px 16px;background:#171d21;display:flex;flex-direction:column;min-width:0}
+.sales-step{font-weight:750;color:#c7a66a;font-size:13px;letter-spacing:.07em;margin-bottom:14px}
+.sales-flow h3{margin:0 0 9px;font-size:18px;line-height:1.2}
+.sales-flow p{color:#b4c1c7;line-height:1.5;font-size:14px;margin:0 0 19px}
+.sales-flow strong{display:block;border-top:1px solid #35434b;padding-top:13px;color:#e7c891;font-size:13px;margin-top:auto}
+.sales-boundary{border-left:3px solid #c7a66a;background:#1a242b;padding:18px 23px;margin-top:25px;border-radius:0 6px 6px 0}
+.sales-boundary strong{font-size:17px}.sales-boundary p{margin:7px 0 0;color:#c2cdd3;line-height:1.6}
+.sales-readiness{display:grid;grid-template-columns:1fr .8fr;gap:42px;align-items:center}
+.sales-availability{background:#18242b;border:1px solid #45545c;padding:25px;border-radius:9px}.sales-availability h3{font-size:20px}.sales-availability p{margin-top:18px;color:#aebbc3;font-size:13px;line-height:1.6}
+.sales-final .actions{flex-wrap:wrap;justify-content:flex-end;min-width:265px}
+@media(max-width:1130px){.sales-hero-grid{gap:27px}.sales-flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.sales-hero{padding:40px 0}.sales-hero-grid,.sales-readiness{grid-template-columns:1fr;gap:24px}.sales-hero .sales-preview{max-width:680px;margin:auto;width:100%}.sales-compare{grid-template-columns:1fr;gap:10px}.sales-compare-arrow{transform:rotate(90deg)}.sales-demo-cta{align-items:flex-start;flex-direction:column}.sales-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.sales-final .actions{justify-content:flex-start;min-width:0}}
+@media(max-width:450px){.sales-flow{grid-template-columns:1fr}.sales-before,.sales-after,.sales-availability{padding:16px}.sales-demo-cta{padding:16px}.sales-hero .hero-description{font-size:15px}}

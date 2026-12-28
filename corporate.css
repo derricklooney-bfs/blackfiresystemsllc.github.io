@@ -124,3 +124,38 @@ body {background:#111216}
 }
 @media(prefers-reduced-motion:reduce){.workflow-band > div::after{animation:none}}
 .main-nav a[aria-current="location"] {color:var(--accent-bright)}
+
+/* Product representation follows the owned Package 23.5 shell. */
+.sales-preview{display:block;min-width:0;border:1px solid #53606b;border-radius:12px;overflow:hidden;background:#edf1f4;text-decoration:none!important;box-shadow:0 20px 60px #0007;transition:border-color .2s,box-shadow .2s}
+.sales-preview:hover{border-color:#c7a66a;box-shadow:0 20px 65px #0008,0 0 35px #c7a66a20}
+.sales-preview-shell{display:grid;grid-template-columns:156px minmax(0,1fr);font-family:"Segoe UI",system-ui,sans-serif;min-height:335px;color:#17232c}
+.sales-preview-side{padding:16px 10px;background:#101e2b;color:#b9c6d0;display:flex;flex-direction:column;gap:3px}
+.sales-preview-brand{display:flex;gap:6px;align-items:center;margin-bottom:14px;color:#f4f6f8}
+.sales-shield{width:29px;height:33px;flex:0 0 29px;display:grid;place-items:center;clip-path:polygon(50% 0,95% 15%,91% 67%,75% 84%,50% 100%,25% 84%,9% 67%,5% 15%);background:#c7a66a;color:#101e2b;font-weight:850;font-size:19px;line-height:1}
+.sales-shield.large{width:55px;height:61px;flex-basis:55px;font-size:32px}
+.sales-preview-brand strong{display:block;letter-spacing:.75px;font-size:11px;line-height:1.3}
+.sales-preview-brand small{display:block;font-size:6.8px;color:#aebac4;white-space:nowrap}
+.sales-preview-side>span{font-size:9px;line-height:1.3;border:1px solid transparent;border-radius:4px;padding:7px 5px}
+.sales-preview-side .sales-preview-active{background:#253847;color:#fff;border-color:#3b4c58;box-shadow:inset 3px 0 #c7a66a}
+.sales-preview-util{font-size:8px;letter-spacing:1px;margin:12px 5px 2px;color:#8d9da9}
+.sales-preview-main{min-width:0}
+.sales-preview-top{background:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-bottom:1px solid #d6dde3;font-size:8.5px}
+.sales-preview-top strong,.sales-preview-top small{display:block;line-height:1.4}
+.sales-preview-top small{font-size:6.9px;color:#52616e}
+.sales-preview-content{padding:11px 12px 13px}
+.sales-preview-kicker{font-size:7px;letter-spacing:.2px;color:#765c32;padding-bottom:9px;border-bottom:1px solid #d6dde3}
+.sales-preview-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 8px}
+.sales-preview-heading strong{font-size:17px;letter-spacing:-.5px;line-height:1.2}
+.sales-preview-heading span,.sales-preview-action{padding:6px 7px;border-radius:4px;background:#173e50;color:white;white-space:nowrap;font-size:8px;font-weight:700}
+.sales-preview-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:9px}
+.sales-preview-metrics>div{padding:8px 9px;background:#fff;border-radius:5px;border:1px solid #d6dde3;min-width:0}
+.sales-preview-metrics small,.sales-preview-metrics span{display:block;font-size:8px;color:#52616e;line-height:1.3}
+.sales-preview-metrics b{display:block;font-size:20px;line-height:1.35;color:#173e50}
+.sales-preview-panel{background:#fff;border:1px solid #d6dde3;border-radius:5px;padding:8px 10px;margin-top:7px;font-size:10px;line-height:1.4}
+.sales-preview-panel strong{display:block;font-size:10px}
+.sales-preview-panel>div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #d6dde3;margin-top:5px;padding-top:5px;font-size:9px}
+.sales-preview-panel b{color:#805d20}.sales-preview-panel p{color:#52616e;font-size:9px;margin:5px 0 9px}
+.sales-preview-action{display:inline-block}
+.sales-preview-caption{background:#101e2b;padding:11px 13px;display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:10px;color:#aebac4}
+.sales-preview-caption strong{color:#efd7a7;white-space:nowrap;font-size:11px}
+@media(max-width:600px){.sales-preview-shell{grid-template-columns:115px minmax(0,1fr)}.sales-preview-side{padding:10px 6px}.sales-preview-brand strong{font-size:9px;letter-spacing:.2px}.sales-preview-brand small{font-size:6px}.sales-preview-brand .sales-shield{width:21px;height:25px;flex-basis:21px;font-size:14px}.sales-preview-side>span{font-size:8px}.sales-preview-top{padding:9px 7px}.sales-preview-top>div:last-child{display:none}.sales-preview-content{padding:9px 7px}.sales-preview-heading strong{font-size:14px}.sales-preview-heading span{font-size:7px;padding:5px}.sales-preview-caption{flex-wrap:wrap}.sales-preview-metrics>div{padding:6px}}

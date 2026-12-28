@@ -1,24 +1,28 @@
 {
   "current": {
     "styles.css": "styles.34c236db29e4d5cb1a78.css",
-    "corporate.css": "corporate.177be6e8574ac75d9c4e.css",
-    "product.css": "product.f90370323b958c8a67c0.css",
+    "corporate.css": "corporate.511913095c4697bdd26a.css",
+    "product.css": "product.ca857f0874f497be0bfe.css",
     "tour.css": "tour.d69c925280ebf3a049d7.css",
-    "app-tour.css": "app-tour.bcda28730ccffa74bfcc.css",
+    "app-tour.css": "app-tour.8403687accbe7761d9a8.css",
     "site.js": "site.c69f5fa0305a62b95b67.js",
     "product.js": "product.4a670de114a97c7f3e19.js",
     "quick-tour.js": "quick-tour.9935673a4ce82f5956f0.js",
-    "tour-runtime.js": "tour-runtime.90f7923c472f55460560.js"
+    "tour-runtime.js": "tour-runtime.baae4e8730eacd54d565.js"
   },
   "retained": [
+    "app-tour.8403687accbe7761d9a8.css",
     "app-tour.bcda28730ccffa74bfcc.css",
     "corporate.177be6e8574ac75d9c4e.css",
+    "corporate.511913095c4697bdd26a.css",
     "product.4a670de114a97c7f3e19.js",
+    "product.ca857f0874f497be0bfe.css",
     "product.f90370323b958c8a67c0.css",
     "quick-tour.9935673a4ce82f5956f0.js",
     "site.c69f5fa0305a62b95b67.js",
     "styles.34c236db29e4d5cb1a78.css",
     "tour-runtime.90f7923c472f55460560.js",
+    "tour-runtime.baae4e8730eacd54d565.js",
     "tour.d69c925280ebf3a049d7.css"
   ]
 }

@@ -2,14 +2,14 @@
 // Synthetic sample data and workspace definitions. No real system identifiers or evidence.
 const TourData = (() => {
  const groups=[
-  {id:"command",name:"Command center",icon:"▦",views:[["home","Overview"]]},
-  {id:"assets",name:"Assets",icon:"▤",views:[["assets","Inventory"],["onboarding","Onboarding"],["platforms","Platforms"]]},
-  {id:"assessments",name:"Assessments",icon:"◫",views:[["assessments","Import register"],["library","Baseline library"],["stig","STIG coverage"],["acas","ACAS coverage"]]},
-  {id:"findings",name:"Findings & remediation",icon:"◈",views:[["intelligence","Priority queue"],["findings","Native findings"],["procedures","Procedures"],["remediation","Remediation packages"],["verification","Verification"]]},
-  {id:"poam",name:"POA&M",icon:"☷",views:[["poam","Corrective actions"]]},
-  {id:"rmf",name:"RMF & ATO",icon:"◇",views:[["controls","Security controls"],["rmf","RMF cases"],["documents","Authorization dossier"],["monitoring","Monitoring"]]},
-  {id:"reports",name:"Reports & exports",icon:"▥",views:[["reports","Readiness"],["evidence","Evidence vault"],["emass","eMASS worksheets"]]},
-  {id:"admin",name:"Administration",icon:"⚙",views:[["scope","Identity & scope"],["test-data","Test Data Center"],["audit","Scoped audit"]]}
+  {id:"command",name:"Command center",icon:"command",views:[["home","Command center"]]},
+  {id:"assets",name:"Assets",icon:"asset",views:[["assets","Inventory"],["onboarding","Registration & catalog"],["platforms","Platform catalog"]]},
+  {id:"assessments",name:"Assessments",icon:"intake",views:[["assessments","Assessment intake"],["stig","STIG coverage"],["acas","ACAS coverage"],["library","Baseline library"]]},
+  {id:"findings",name:"Findings & remediation",icon:"finding",views:[["intelligence","Priority queue"],["findings","Native findings"],["verification","Verification"],["procedures","Procedures"],["remediation","Remediation packages"]]},
+  {id:"poam",name:"POA&M",icon:"plan",views:[["poam","Corrective action register"]]},
+  {id:"rmf",name:"RMF & ATO",icon:"library",views:[["rmf","ATO cases"],["controls","Security controls"],["documents","Authorization documents"],["monitoring","Continuous monitoring"]]},
+  {id:"reports",name:"Reports & exports",icon:"report",views:[["reports","Posture reports"],["emass","eMASS reporting"],["evidence","Evidence vault"]]},
+  {id:"admin",name:"Administration",icon:"settings",views:[["scope","Identity & scope"],["audit","Scoped activity"],["test-data","Test data center"]]}
  ];
  const rmfSteps=["Prepare","Categorize","Select","Implement","Assess","Authorize","Monitor"];
  const documents=["Executive summary","System Security Plan (SSP)","Privacy plan","Security Assessment Plan (SAP)","Security Assessment Report (SAR)","Privacy assessment report","POA&M summary","Risk assessment summary","Continuous monitoring strategy"];
@@ -27,11 +27,11 @@ const TourData = (() => {
   {id:"IMP-002",name:"training-acas.nessus",format:"ACAS / Nessus",host:"LAB-SRV-02",asset:"",status:"Staged",observations:2}
  ],
  findings:[
-  {id:"F-001",asset:"AS-001",source:"STIG",rule:"TRAIN-V-001",title:"Sample configuration baseline exception",priority:"P1",observed:"Fail",applicability:"Applicable",status:"Open",verification:"Not submitted",procedure:"PROC-01",package:"",evidence:"",plan:""},
-  {id:"F-002",asset:"AS-001",source:"STIG",rule:"TRAIN-V-002",title:"Sample evidence freshness gap",priority:"P2",observed:"Fail",applicability:"Undetermined",status:"Open",verification:"Not submitted",procedure:"",package:"",evidence:"",plan:""},
-  {id:"F-003",asset:"AS-001",source:"STIG",rule:"TRAIN-V-003",title:"Sample configuration matched baseline",priority:"P3",observed:"Pass",applicability:"Applicable",status:"Observed pass",verification:"Not submitted",procedure:"",package:"",evidence:"",plan:""}
+  {id:"F-001",asset:"AS-001",assessment:"IMP-001",source:"STIG",rule:"TRAIN-V-001",title:"Sample configuration baseline exception",priority:"P1",observed:"Fail",applicability:"Applicable",status:"Open",verification:"Not submitted",procedure:"PROC-01",package:"",evidence:"",plan:""},
+  {id:"F-002",asset:"AS-001",assessment:"IMP-001",source:"STIG",rule:"TRAIN-V-002",title:"Sample evidence freshness gap",priority:"P2",observed:"Fail",applicability:"Undetermined",status:"Open",verification:"Not submitted",procedure:"",package:"",evidence:"",plan:""},
+  {id:"F-003",asset:"AS-001",assessment:"IMP-001",source:"STIG",rule:"TRAIN-V-003",title:"Sample configuration matched baseline",priority:"P3",observed:"Pass",applicability:"Applicable",status:"Observed pass",verification:"Not submitted",procedure:"",package:"",evidence:"",plan:""}
  ],
- procedures:[{id:"PROC-01",name:"Sample baseline correction",finding:"F-001",revision:"1",status:"Approved",author:"Independent procedure author",reviewer:"Training reviewer"}],
+ procedures:[{id:"PROC-01",name:"Sample baseline correction",finding:"F-001",revision:"1",status:"Approved",author:"Independent procedure author",reviewer:"Training reviewer"},{id:"PROC-02",name:"Sample assessment correction",finding:"",rule:"TRAIN-OBS-2",revision:"1",status:"Approved",author:"Independent procedure author",reviewer:"Training reviewer"}],
  packages:[], evidence:[{id:"EV-001",name:"training-scap.xml",source:"Assessment intake",ref:"IMP-001",status:"Original retained",kind:"Source artifact"}],
  plans:[], controls:[
   {id:"CTRL-01",name:"TRAIN-AC-01",title:"Fictional access control objective",status:"Not assessed",allocation:"System specific",evidence:"",review:"Not submitted",plan:""},

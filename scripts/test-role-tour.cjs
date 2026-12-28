@@ -46,3 +46,19 @@ assert(T.exportText(s).includes("Independent reviewer (simulated)"));
 assert(T.exportText(s).includes("FICTIONAL DEMONSTRATION SUMMARY"));
 assert.equal(T.create().assets.length,3);assert.equal(T.create().plans.length,0);
 console.log("PASS: "+good+" state-changing operations, "+bad+" rejected transitions, all 24 workspace routes, linked finding/assessment/evidence/POA&M, reviewer decisions, filters, reset.");
+
+// The guided result must be the exact native finding created by the staged
+// assessment, not an unrelated seeded finding.
+const story=T.create();let n=0;
+for(let j=T.journey(story);j.chapter<T.chapters.length;j=T.journey(story)){
+ assert(++n<=25,"guided path did not converge");
+ const result=T.run(story,j.action,j.id,j.value);assert(result.ok,result.message);
+}
+const target=story.findings.find(f=>f.id==="F-004");
+assert.equal(target.assessment,"IMP-002");assert.equal(target.asset,"AS-002");
+assert.equal(target.observed,"Fail");assert.equal(target.verification,"Validated");
+assert.equal(story.plans.find(p=>p.id===target.plan).status,"Technically closed");
+assert.equal(story.docs.find(d=>d.id==="DOC-02").status,"Draft");
+assert.equal(story.worksheet["POA&M"],"Sample prepared");
+assert.equal(T.counts(story).open,2,"other unresolved failures remain visible");
+console.log("PASS: end-to-end guided target provenance, closure/working revision/export state and remaining risk.");

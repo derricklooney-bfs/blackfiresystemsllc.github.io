@@ -1,134 +1,116 @@
-# Blackfire Systems — Website V5.1 — cache-safe release
-## Connected Functional Tester product demonstration + security hardening
+# Blackfire Systems — Website V6
+## Rulithane Package 23.5 product experience
 
-Static GitHub Pages source. Copy the contents (including hidden .github and
-.well-known folders) into the existing blackfiresystemsllc.github.io repository;
-preserve the repository's .git directory. Review the changes, commit and push to
-main through your normal release process. GitHub Pages must use **GitHub Actions**
-as the publishing source.
+Static GitHub Pages project. V6 is based on the V5.1 cache-safe website and the
+owned RULITHANE Windows Package 23.5 source (v0.23.5-alpha.1). No application
+source, production data, databases, accounts, credentials or customer artifact
+files are included in the public website package.
 
-## V5.1 stylesheet / loading fix
+## What changed
 
-The live V5 homepage, product overview, and interactive demo rendered in a fresh
-browser, but some browsers can retain stale CSS/JS at reused asset URLs. If the
-old page displays plain HTML or remains at “Loading the demonstration…”, open
-that exact page in an incognito window, or use Ctrl+Shift+R. This is not a change
-to the approved visual design or demo workflow.
+- Blackfire home page makes Rulithane the primary product experience.
+- Rulithane product page leads with customer outcomes: less redundant entry,
+  traceable findings and corrective actions, preserved evidence, review readiness,
+  and preparation of authorization/reporting artifacts. It explains where
+  humans and existing assessment and authorization tools remain responsible.
+- Navy-and-gold Guardian application shell modeled on Package 23.5's
+  `Pages/Shared/_Layout.cshtml`, `Services/WorkspaceNavigation.cs`, owned
+  `wwwroot/css/rulithane.css`, command center, assessment, finding,
+  remediation, POA&M, authorization and reporting pages. The product-site
+  previews use the same visual language. The public tour is a simplified
+  browser simulation, not the actual .NET application, login or backend.
+- All 24 previous contextual workspace views remain available, including
+  administration (identity/scope, scoped activity, test data), separate guided
+  help, registration/bulk/catalog, coverage, technical and RMF workflows,
+  monitoring, eMASS worksheet preparation and vault. Protected account and
+  deployment administration are excluded, consistent with Functional Tester.
+- Five-stage guided experience uses one genuinely connected fictional
+  assessment lifecycle. It shares the same session model as free exploration.
+  Explicitly reconcile and commit training-acas.nessus, open its failing native
+  finding TRAIN-OBS-2, confirm applicability, select a compatible pre-approved
+  procedure, release a package, record simulated external work, link a fresh
+  reassessment, submit and simulate independent review, create a linked POA&M,
+  complete milestones and simulate separate closure review, prepare an SSP
+  working revision and fictional POA&M worksheet. The source failure remains
+  unchanged and other unresolved findings remain visible.
+- End-of-journey proof trail links the actual fictional source, finding,
+  verification evidence, corrective action and working SSP.
+- Sample exports require an explicit confirm or cancel; no real evidence,
+  executable ZIP, full SSP, official template, scanner or backend connection
+  is generated. Asset-choice filtering retains a selected asset without sending
+  a mapping action. Source artifact links are exact-record scoped.
+- Contact flow gives visitors a personalized demo, early evaluation/pilot or
+  licensing/pricing inquiry. All links use the existing Blackfire mailbox.
+  There is no payment checkout, availability promise, set pricing or claim of
+  production approval. Confirm commercial terms before offering a purchase.
 
-The new release uses content-derived, immutable filenames for each stylesheet
-and script, retaining SHA-384 subresource integrity. Previous V5 unversioned
-assets are retained byte-for-byte in this release so older HTML remains usable.
-The full tour data and logic are bundled into one tested runtime. JavaScript
-tags explicitly opt out of Cloudflare Rocket Loader rewriting. The initial
-placeholder now offers a recovery link if JavaScript cannot start.
+## Deployment (replace/merge the FULL project)
 
-**Deployment:** replace/merge the FULL project into the repository root,
-including all new fingerprinted files, asset-release.json, .gitattributes,
-and the existing .github folder. Push to main and await the Pages deployment.
-Do not copy only tour.html or delete the versioned assets. If using Cloudflare,
-purge cached HTML after successful deployment if an old page remains visible;
-do not disable CSP or SRI to make the page load. Cloudflare's documented
-Rocket Loader exclusions are included in the markup; its dashboard settings
-have not been changed.
+1. Back up or commit the current website repository.
+2. Extract this project. Copy the contents of the included
+   `blackfiresystemsllc.github.io-main` folder into the existing website
+   repository root (the folder containing `index.html`). Preserve its
+   `.git` folder, and include the hidden `.github`, `.well-known` and
+   `.gitattributes` files. Do not copy only individual HTML files.
+3. From the repository root:
 
-If the tour still does not initialize after this deployment, capture the first
-red error under Chrome DevTools (F12) > Console and the failed request under
-Network. An integrity mismatch, 404, CSP refusal and JavaScript runtime error
-require different corrections.
+   ```powershell
+   git status
+   py scripts/security_check.py
+   py scripts/test-asset-release.py
+   node scripts/test-role-tour.cjs
+   node scripts/test-role-dom.cjs
+   node scripts/test-quick-tour.cjs
+   py -m http.server 8080
+   ```
 
-## Local preview and checks
+   Preview http://localhost:8080/. Test the home/product/tour/contact pages,
+   all guided steps, manual exploration, reset, export cancel and confirm,
+   desktop/mobile, and the demo/licensing email links.
+4. Commit and push to main using the established GitHub workflow. Pages must
+   publish via GitHub Actions. Check the successful validation/deploy run.
+5. Verify the public domain from a fresh/private browser. If HTML remains
+   stale, refresh Ctrl+Shift+R and purge cached HTML in Cloudflare if
+   applicable. Do not bypass CSP or SRI. Check console and network if a
+   resource fails.
 
-PowerShell from the directory containing index.html:
+## Cache / styling / tour loading safeguards
+
+V5.1 fixed stale reused CSS/JS URLs. V6 retains the V5.1 immutable assets for
+cached older HTML, uses fresh content-derived names for changed styles/scripts,
+preserves SHA-384 SRI, and bundles the whole tour from the model and UI files
+into one deterministic runtime. All scripts remain local, deferred, and opt
+out of Cloudflare Rocket Loader rewriting. Keep all retained files in the
+manifest. Do not manually edit a fingerprinted file.
+
+After intentionally editing a canonical CSS or JS source, run:
 
 ```powershell
-py scripts/security_check.py
-py scripts/test-asset-release.py
-node scripts/test-role-tour.cjs
-node scripts/test-role-dom.cjs
-node scripts/test-quick-tour.cjs
-py -m http.server 8080
+py scripts/security_check.py --refresh-integrity
 ```
 
-Open http://localhost:8080/. No package installation is required. Node.js is used
-for tests only; the site uses browser-native HTML, CSS and JavaScript.
+Then run the tests again. CI validates and stages only the allowlisted public
+files; it never rewrites hashes. Security notes: SECURITY-HARDENING.md.
 
-After intentionally changing a canonical JavaScript or stylesheet, run
-`py scripts/security_check.py --refresh-integrity` to normalize text line endings,
-generate the combined tour runtime, update the immutable asset filenames and
-refresh HTML/SRI references. Do not manually edit a fingerprinted file. Keep
-retained versions in asset-release.json for cached older pages. GitHub Actions
-only validates and does not silently refresh hashes.
-See SECURITY-HARDENING.md for deployment and account safeguards.
+## Verification in the assembly environment
 
-## Pages
+- Static validator: 10 pages, local links/anchors, CSP/referrer policy,
+  SRI, immutable asset fingerprints, CSS assets and allowlist passed.
+- All six canonical JavaScript files syntax checked.
+- Model: 59 successful mutation cases, 18 rejected transition cases, all
+  24 workspace routes and additional end-to-end guide provenance checks.
+- DOM contract regression: 24 routes, filters/search, asset choice retention,
+  linked manual actions, explicit export confirmation/cancellation, all
+  16 guided actions, completion trace, free exploration/resume and reset.
+- Legacy quick tour and cache-retention regression passed.
+- Real visual/browser smoke test is still required: this assembly environment
+  has Playwright but no installed Chromium executable. Mock-DOM tests are
+  not substitutes for a browser rendering/layout test. No live GitHub or
+  Cloudflare settings were changed and the new release was not deployed.
 
-- Home, Products, Research & innovation, Government solutions, About, Contact
-- Rulithane: corporate product description and nine illustrative workspace previews
-- Functional Tester product demo: seven operational workspaces, a separate
-  Administration utility and Guided Help, with 24 contextual views. Based on
-  the Package 23.1 navigation foundation and the documented underlying workflows.
-- Quick tour: original seven-step fictional lifecycle with a downloadable text summary.
-- 404: recovery link.
-
-## V5 review and changes
-
-V4's separate 23 walkthrough chapters were too repetitive for a public product
-demo and did not maintain linked record state. V5 replaces them with a connected
-application-style workspace: concise dashboard, stable navigation, searchable and
-filterable registers, record details, related records, activity, contextual
-actions, a next-step guide and reset confirmation. The prior corporate design
-and quick tour remain intact.
-
-Use the Command center's next-step guide or freely explore the menu:
-
-1. Assessments: open the staged ACAS sample, map it to the fictional server,
-   and commit. Inspect newly created native observations and retained references.
-2. Findings & remediation: open TRAIN-V-001, use its approved sample
-   procedure and release a package. Record fictional external work.
-3. Verification: attach a sample passing or failing reassessment, submit, and
-   view a separately labeled independent reviewer decision. A failing result
-   cannot be validated. Original observations remain unchanged.
-4. POA&M: create a finding, control or combined plan, complete milestones and
-   attempt technical closure. Required independent evidence/control outcomes
-   must be satisfied first; view the separate reviewer decision.
-5. Reports: review counts, open the Evidence Vault and download a synthetic
-   summary. Reports reflect the current session, including unresolved items.
-6. Explore assets and onboarding, benchmark versions and explicit STIG/ACAS
-   assignments/association review, procedures and correlation, controls, optional
-   RMF case, authorization working documents, monitoring, manual eMASS
-   worksheet previews, scope, Test Data Center and scoped audit.
-
-This is a public **illustrative simulation**, not the actual Rulithane runtime
-or an exact reproduction of all functionality. Package 23.1 is the confirmed
-navigation foundation; the website illustrates connected finding/verification/
-POA&M interaction patterns and does not assert Package 23.2 release or
-production readiness. Protected account, role and deployment administration
-are excluded. Separate reviewer outcomes are fictional and cannot grant real
-permissions or official authorization. The sample controls and procedures
-contain no real rule content, scripts or customer records.
-
-Both tours are entirely fictional, in memory and session-only; refreshing or
-resetting clears them. No real upload, login, credentials, storage, scan,
-execution, network API, external service or official risk acceptance occurs.
-The exports are plain-text sample summaries/references, not actual evidence,
-official eMASS workbooks or authorization artifacts.
-
-## Validation
-
-- Test model: 59 successful state transitions and 18 rejected transitions.
-- DOM contract: all 24 routes, register search and back context, connected
-  assessment-to-finding-to-package-to-verification-to-POA&M, download, help,
-  and reset. A minimal in-memory DOM tests event wiring, not visual rendering.
-- Original quick-tour regression, static CSP/SRI/asset/link validation,
-  public-file staging and HTTP file-availability checks.
-- Full real-browser visual acceptance and deployed GitHub Pages verification
-  still required; no browser executable was available in the preparation
-  environment. Check 1440px desktop, 768px tablet, 390px mobile, 200% zoom,
-  keyboard navigation and real download behavior before publication.
-
-## Publishing
-
-The new workflow runs validation and tests for PRs and main, stages exactly the
-public file allowlist, and publishes only from main. It does not publish this
-README, source review notes, tests, local tooling, or repository configuration.
-Run GitHub Actions and confirm the published page, domain, HTTPS, and headers.
+The website contains fictional demonstration data only, kept in volatile
+browser memory. It does not accept customer uploads, issue scans, execute
+procedures, approve risk or authorize systems. Independent reviewer decisions
+are explicitly fictional simulations, not access-control guarantees for the
+installed product. Package 23.5 remains an engineering alpha; real customer
+deployment and security acceptance are separate gates.

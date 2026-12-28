@@ -79,3 +79,18 @@ MDN CSP frame-ancestors: https://developer.mozilla.org/en-US/docs/Web/HTTP/Heade
 This is defense-in-depth for the public static marketing site, not a penetration
 test, formal security certification, or production Rulithane application security
 assessment. No account, DNS, live site or hosting changes have been performed.
+
+## V6 public product experience
+
+V6 preserves the V5.1 immutable asset and SRI strategy, strict CSP, no-referrer,
+local script dependencies and allowlist-only GitHub Pages publishing. The
+public tour retains fictional state in JavaScript memory only; it does not
+include any Rulithane application code, accounts or backend integrations.
+New guided controls use the same bounded simulation transitions as the
+manual workspace. Sample text exports require explicit confirmation and
+can be canceled; only synthetic content is included. Those controls illustrate
+the installed Package 23.5 handling workflow, not the product's actual server
+security or anti-forgery implementation. No actual Rulithane package, scan,
+workbook or customer data is copied into the public site. Demo and licensing
+inquiries use fixed mailto links; no form submissions, payment processing,
+remote analytics, network access or extra dependencies were added.
