@@ -1,577 +1,201 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="no-referrer" name="referrer"/>
-<meta content="
-    default-src 'self';
-    img-src 'self' data:;
-    style-src 'self' 'unsafe-inline';
-    script-src 'self' 'unsafe-inline';
-    connect-src 'self';
-    base-uri 'self';
-    form-action 'self';
-    frame-ancestors 'none';
-    object-src 'none';
-    upgrade-insecure-requests;
-  " http-equiv="Content-Security-Policy"/>
-<title>Blackfire Systems LLC — Managed IT &amp; Cybersecurity Services</title>
-<meta content="Blackfire Systems LLC provides managed IT, managed cybersecurity, cloud, network, and compliance services for small and medium businesses." name="description"/>
-<style>
-    :root{
-      --bg:#070707;
-      --panel:#0f0f12;
-      --panel2:#121217;
-      --text:#f3f4f6;
-      --muted:#b7bcc6;
-      --line:#232330;
-      --accent:#d43c2c;
-      --accent2:#f46a1f;
-      --shadow: 0 18px 45px rgba(0,0,0,.45);
-      --radius: 18px;
-    }
-
-    *{box-sizing:border-box}
-    html,body{height:100%;scroll-behavior:smooth}
-    body{
-      margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-      background:
-        radial-gradient(1200px 600px at 20% 10%, rgba(212,60,44,.22), transparent 55%),
-        radial-gradient(900px 500px at 80% 15%, rgba(244,106,31,.18), transparent 55%),
-        linear-gradient(180deg, #050505, #070707 40%, #060606);
-      color:var(--text);
-      line-height:1.5;
-    }
-
-    a{color:inherit}
-    .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
-    .section{padding:72px 0;border-top:1px solid rgba(255,255,255,.06)}
-
-    .topbar{
-      position:sticky;top:0;z-index:50;
-      background: rgba(7,7,7,.76);
-      backdrop-filter: blur(14px);
-      border-bottom:1px solid rgba(255,255,255,.06);
-    }
-    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:18px}
-    .brand{display:flex;gap:12px;align-items:center;min-width:230px}
-    .brand-name{font-weight:900;letter-spacing:.4px}
-    .brand-sub{font-size:12px;color:var(--muted);margin-top:1px}
-    .navlinks{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-    .navlinks a{
-      text-decoration:none;
-      font-size:13px;
-      color:var(--muted);
-      padding:9px 10px;
-      border-radius:12px;
-      border:1px solid transparent;
-    }
-    .navlinks a:hover{
-      color:var(--text);
-      border-color:rgba(255,255,255,.10);
-      background:rgba(255,255,255,.03)
-    }
-    .cta{
-      text-decoration:none;
-      font-weight:800;
-      font-size:13px;
-      padding:10px 12px;
-      border-radius:12px;
-      background: linear-gradient(135deg, rgba(212,60,44,.95), rgba(244,106,31,.95));
-      border: 1px solid rgba(255,255,255,.15);
-      box-shadow: 0 14px 35px rgba(212,60,44,.22);
-      white-space:nowrap;
-    }
-
-    .hero{padding:70px 0 36px;border-top:none}
-    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:stretch}
-    .hero h1{
-      font-size:48px;line-height:1.06;margin:0 0 16px;
-      letter-spacing:-.9px;
-    }
-    .tagline{
-      display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;
-      font-weight:800;color:#fff;margin:0 0 14px;letter-spacing:.2px;
-    }
-    .tag-pill{
-      font-size:12px;color:var(--muted);
-      border:1px solid rgba(255,255,255,.12);
-      padding:6px 10px;border-radius:999px;
-      background:rgba(255,255,255,.03);
-    }
-    .hero p{color:var(--muted);margin:0 0 18px;font-size:15px;max-width:70ch}
-    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-    .btn{
-      display:inline-flex;align-items:center;gap:10px;
-      padding:12px 14px;border-radius:14px;
-      text-decoration:none;font-weight:850;font-size:14px;
-      border:1px solid rgba(255,255,255,.14);
-      background:rgba(255,255,255,.04);
-    }
-    .btn:hover{background:rgba(255,255,255,.06)}
-    .btn.primary{
-      background:linear-gradient(135deg, rgba(212,60,44,.95), rgba(244,106,31,.95));
-      border-color:rgba(255,255,255,.18)
-    }
-
-    .panel{
-      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
-      border: 1px solid rgba(255,255,255,.10);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow:hidden;
-    }
-    .panel-inner{padding:20px}
-    .panel-title{font-weight:950;letter-spacing:.2px;margin:0 0 10px;font-size:18px}
-    .panel-list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-    .panel-list li{display:flex;gap:10px;color:var(--muted);font-size:13px}
-    .dot{
-      width:10px;height:10px;border-radius:50%;
-      background: linear-gradient(135deg, rgba(212,60,44,.95), rgba(244,106,31,.95));
-      margin-top:5px;flex:0 0 auto;
-    }
-
-    .kicker{
-      color:var(--accent2);
-      font-weight:950;
-      letter-spacing:.18em;
-      font-size:11px;
-      text-transform:uppercase
-    }
-    .h2{font-size:30px;margin:10px 0 10px;letter-spacing:-.3px;line-height:1.15}
-    .lead{color:var(--muted);margin:0 0 24px;max-width:82ch}
-
-    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-
-    .card{
-      padding:18px;border-radius:var(--radius);
-      border:1px solid rgba(255,255,255,.10);
-      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
-      box-shadow: 0 16px 40px rgba(0,0,0,.35);
-    }
-    .card .name{font-weight:950;letter-spacing:.2px;margin:0 0 7px;font-size:18px;line-height:1.2}
-    .card p{color:var(--muted);font-size:13px;margin:0}
-    .badge{
-      display:inline-flex;align-items:center;gap:8px;
-      font-size:11.5px;font-weight:950;
-      padding:6px 10px;border-radius:999px;
-      border:1px solid rgba(255,255,255,.10);
-      background:rgba(255,255,255,.03);
-      color:#fff;
-      margin:0 0 10px;
-    }
-
-    .bullets{margin:0;padding-left:18px;color:var(--muted);display:grid;gap:8px}
-    .bullets li{font-size:13px}
-    .credential-wrap{display:flex;flex-wrap:wrap;gap:10px}
-    .credential{
-      font-size:12px;font-weight:850;color:#fff;
-      padding:9px 12px;border-radius:999px;
-      border:1px solid rgba(255,255,255,.10);
-      background:rgba(255,255,255,.04);
-    }
-
-    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
-    .plan{position:relative;display:flex;flex-direction:column;gap:14px}
-    .plan.popular{border-color:rgba(244,106,31,.45);box-shadow:0 20px 55px rgba(212,60,44,.22)}
-    .plan .name{font-size:22px;margin:0}
-    .plan-note{color:var(--muted);font-size:13px;margin:0;min-height:40px}
-    .price-note{font-size:12px;color:var(--muted);border-top:1px solid rgba(255,255,255,.08);padding-top:12px;margin-top:auto}
-
-    .table-wrap{overflow:auto;border-radius:var(--radius);border:1px solid rgba(255,255,255,.10);box-shadow:var(--shadow)}
-    table{width:100%;border-collapse:collapse;min-width:820px;background:rgba(255,255,255,.02)}
-    th,td{padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;text-align:center;color:var(--muted)}
-    th{color:#fff;background:rgba(255,255,255,.04);font-weight:950}
-    td:first-child,th:first-child{text-align:left;color:#fff;font-weight:800}
-    tr:last-child td{border-bottom:none}
-    .check{color:#fff;font-weight:950}
-    .dash{color:rgba(255,255,255,.25)}
-
-    .contact-box{
-      padding:22px;border-radius:var(--radius);
-      border:1px solid rgba(255,255,255,.10);
-      background:
-        radial-gradient(800px 260px at 10% 0%, rgba(212,60,44,.18), transparent 55%),
-        linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
-      box-shadow: var(--shadow);
-    }
-
-    footer{padding:34px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,.06)}
-    .footgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start}
-
-    @media (max-width: 980px){
-      .hero-grid,.grid-4,.grid-3,.grid-2,.plans,.footgrid{grid-template-columns:1fr}
-      .navlinks{display:none}
-    }
-    @media (max-width: 560px){
-      .hero h1{font-size:34px}
-      .section{padding:54px 0}
-      .brand-sub{display:none}
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>Blackfire Systems LLC | Cybersecurity Research &amp; Defense Technology</title>
+  <meta name="description" content="Blackfire Systems develops cybersecurity research, secure software, and defense technology, beginning with Rulithane, a cybersecurity compliance and authorization workflow platform in development.">
+  <meta name="theme-color" content="#101113">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blackfire Systems LLC | Engineering security for mission-critical systems">
+  <meta property="og:description" content="Cybersecurity research, secure software engineering, and defense technology. Explore our first product initiative, Rulithane.">
+  <meta property="og:url" content="https://blackfiresystemsllc.com/">
+  <meta property="og:image" content="https://blackfiresystemsllc.com/logo.png">
+  <link rel="canonical" href="https://blackfiresystemsllc.com/">
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
-<div class="topbar">
-<div class="wrap">
-<div class="nav">
-<div aria-label="Blackfire Systems" class="brand">
-<img alt="Blackfire Systems LLC logo" src="logo.png" style="height:34px;width:auto;"/>
-<div>
-<div class="brand-name">Blackfire Systems LLC</div>
-<div class="brand-sub">Managed IT &amp; Cybersecurity Services</div>
-</div>
-</div>
-<div aria-label="Primary" class="navlinks" role="navigation">
-<a href="#services">Services</a>
-<a href="#plans">Plans</a>
-<a href="#support">Support Model</a>
-<a href="#tools">Technology</a>
-<a href="#contact">Contact</a>
-</div>
-<a class="cta" href="#contact">Request an Assessment</a>
-</div>
-</div>
-</div>
-<main>
-<section class="hero wrap" id="top">
-<div class="hero-grid">
-<div>
-<div class="tagline">
-<span class="tag-pill">Managed IT</span>
-<span class="tag-pill">Managed Cybersecurity</span>
-<span class="tag-pill">Cloud &amp; Network Management</span>
-<span class="tag-pill">Compliance Support</span>
-</div>
-<h1>Enterprise-grade IT and cybersecurity for growing businesses.</h1>
-<p>
-            Blackfire Systems provides managed IT, cybersecurity, cloud, network, and compliance services for small and medium businesses that need reliable technology support without building a full internal IT department.
-          </p>
-<p>
-            We monitor your environment, maintain your systems, respond to security events, manage covered services, and help keep your business operating securely and efficiently.
-          </p>
-<div class="hero-actions">
-<a class="btn primary" href="#plans">View Managed Plans</a>
-<a class="btn" href="#contact">Schedule a Fit Call</a>
-</div>
-</div>
-<aside class="panel">
-<div class="panel-inner">
-<p class="panel-title">Built for small and medium businesses</p>
-<ul class="panel-list">
-<li><span class="dot"></span><span>Proactive monitoring and maintenance without unlimited 24/7 help desk commitments.</span></li>
-<li><span class="dot"></span><span>Security-first managed services powered by Blackpoint Cyber, Atera/NinjaOne, and Securden/AutoElevate.</span></li>
-<li><span class="dot"></span><span>Support for endpoints, Microsoft 365, cloud platforms, firewalls, switches, wireless, and VPNs.</span></li>
-<li><span class="dot"></span><span>Compliance support for organizations with CMMC, NIST, HIPAA, PCI DSS, CIS, or CJIS requirements.</span></li>
-</ul>
-</div>
-</aside>
-</div>
-</section>
-<section class="section" id="services">
-<div class="wrap">
-<div class="kicker">Services</div>
-<h2 class="h2">Managed services that cover the full business environment</h2>
-<p class="lead">
-          Blackfire is positioned as a security-first MSP/MSSP. We manage the technology your business depends on, protect users and endpoints, and support the cloud and physical network environments already in place.
-        </p>
-<div class="grid-3">
-<div class="card">
-<div class="badge">Managed IT</div>
-<p class="name">Endpoint &amp; Systems Management</p>
-<p>Remote monitoring, patching, software deployment, asset tracking, endpoint protection, maintenance, and operational support for covered devices.</p>
-</div>
-<div class="card">
-<div class="badge">Cybersecurity</div>
-<p class="name">Managed Security Operations</p>
-<p>Managed MDR, SIEM, threat hunting, security monitoring, vulnerability management, and security event response aligned to your selected plan.</p>
-</div>
-<div class="card">
-<div class="badge">Cloud</div>
-<p class="name">Cloud Service Management</p>
-<p>Administration and support for Microsoft 365, Azure, AWS, Google Cloud, Google Workspace, Entra ID, Intune, SharePoint, Teams, and related services.</p>
-</div>
-<div class="card">
-<div class="badge">Network</div>
-<p class="name">Physical Network Management</p>
-<p>Firewall, VPN, switch, VLAN, wireless, routing, ISP failover, branch connectivity, and network monitoring support for covered environments.</p>
-</div>
-<div class="card">
-<div class="badge">PAM</div>
-<p class="name">Privileged Access Management</p>
-<p>Password vaulting, privileged account control, just-in-time access, credential rotation, session auditing, and secure administrator access.</p>
-</div>
-<div class="card">
-<div class="badge">Compliance</div>
-<p class="name">Security &amp; Compliance Support</p>
-<p>CMMC, NIST 800-171, NIST CSF, HIPAA, PCI DSS, CIS Controls, CJIS, security policy support, audit preparation, and documentation assistance.</p>
-</div>
-</div>
-</div>
-</section>
-<section class="section" id="plans">
-<div class="wrap">
-<div class="kicker">Managed Service Plans</div>
-<h2 class="h2">Choose the level of coverage your business needs</h2>
-<p class="lead">
-          Plans are built around proactive monitoring, managed maintenance, and as-needed support for covered services. Projects, major upgrades, after-hours work, on-site service, and out-of-scope requests are quoted separately.
-        </p>
-<div class="plans">
-<div class="card plan">
-<div class="badge">Foundation</div>
-<p class="name">Essential</p>
-<p class="plan-note">For businesses that need reliable endpoint management and proactive IT maintenance.</p>
-<ul class="bullets">
-<li>Remote monitoring and management</li>
-<li>Patch management</li>
-<li>Software deployment</li>
-<li>Asset management</li>
-<li>Endpoint protection</li>
-<li>Scheduled maintenance</li>
-<li>Monthly health reporting</li>
-</ul>
-<p class="price-note">Best for small teams that need devices monitored, patched, and maintained.</p>
-</div>
-<div class="card plan popular">
-<div class="badge">Most Popular</div>
-<p class="name">Professional</p>
-<p class="plan-note">For businesses that need managed IT operations, cybersecurity, cloud, and network support.</p>
-<ul class="bullets">
-<li>Everything in Essential</li>
-<li>Microsoft 365 administration</li>
-<li>User onboarding and offboarding</li>
-<li>Blackpoint Cyber MDR</li>
-<li>Managed SIEM</li>
-<li>Threat hunting</li>
-<li>Vulnerability management</li>
-<li>Cloud service management</li>
-<li>Firewall, VPN, switch, and wireless management</li>
-<li>Backup monitoring</li>
-</ul>
-<p class="price-note">Best for growing businesses that want IT and cybersecurity managed together.</p>
-</div>
-<div class="card plan">
-<div class="badge">Advanced</div>
-<p class="name">Enterprise</p>
-<p class="plan-note">For organizations with advanced security, privileged access, or compliance requirements.</p>
-<ul class="bullets">
-<li>Everything in Professional</li>
-<li>Securden Unified PAM/AutoElevate</li>
-<li>Compliance support</li>
-<li>CMMC readiness</li>
-<li>NIST 800-171 support</li>
-<li>HIPAA, PCI DSS, CIS, and CJIS support</li>
-<li>Security policy assistance</li>
-<li>Incident response planning</li>
-<li>Compliance documentation assistance</li>
-<li>Priority response</li>
-</ul>
-<p class="price-note">Best for regulated businesses and organizations with higher security requirements.</p>
-</div>
-</div>
-<div style="height:18px"></div>
-<div aria-label="Managed service plan comparison" class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>Feature</th>
-<th>Essential</th>
-<th>Professional</th>
-<th>Enterprise</th>
-</tr>
-</thead>
-<tbody>
-<tr><td>Remote Monitoring &amp; Management</td><td class="check">✔</td><td class="check">✔</td><td class="check">✔</td></tr>
-<tr><td>Patch Management</td><td class="check">✔</td><td class="check">✔</td><td class="check">✔</td></tr>
-<tr><td>Software Deployment</td><td class="check">✔</td><td class="check">✔</td><td class="check">✔</td></tr>
-<tr><td>Asset Management</td><td class="check">✔</td><td class="check">✔</td><td class="check">✔</td></tr>
-<tr><td>Endpoint Protection</td><td class="check">✔</td><td class="check">✔</td><td class="check">✔</td></tr>
-<tr><td>Microsoft 365 Administration</td><td class="dash">—</td><td class="check">✔</td><td class="check">✔</td></tr>
-<tr><td>User Onboarding &amp; Offboarding</td><td class="dash">—</td><td class="check">✔</td><td class="check">✔</td></tr>
-<tr><td>Blackpoint MDR</td><td class="dash">—</td><td class="check">✔</td><td class="check">✔</td></tr>
-<tr><td>Blackpoint Managed SIEM</td><td class="dash">—</td><td class="check">✔</td><td class="check">✔</td></tr>
-<tr><td>Threat Hunting</td><td class="dash">—</td><td class="check">✔</td><td class="check">✔</td></tr>
-<tr><td>Vulnerability Management</td><td class="dash">—</td><td class="check">✔</td><td class="check">✔</td></tr>
-<tr><td>Cloud Management</td><td class="dash">—</td><td class="check">✔</td><td class="check">✔</td></tr>
-<tr><td>Firewall / VPN / Switch / Wireless Management</td><td class="dash">—</td><td class="check">✔</td><td class="check">✔</td></tr>
-<tr><td>Backup Monitoring</td><td class="dash">—</td><td class="check">✔</td><td class="check">✔</td></tr>
-<tr><td>Securden Unified PAM/AutoElevate</td><td class="dash">—</td><td class="dash">—</td><td class="check">✔</td></tr>
-<tr><td>Compliance Support</td><td class="dash">—</td><td class="dash">—</td><td class="check">✔</td></tr>
-<tr><td>Incident Response Planning</td><td class="dash">—</td><td class="dash">—</td><td class="check">✔</td></tr>
-<tr><td>Priority Response</td><td class="dash">—</td><td class="dash">—</td><td class="check">✔</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-<section class="section" id="support">
-<div class="wrap">
-<div class="kicker">Support Model</div>
-<h2 class="h2">Proactive monitoring, scheduled support, and clear scope</h2>
-<p class="lead">
-          Blackfire managed service plans are not sold as unlimited 24/7 help desk access. The model is built around monitoring, preventative maintenance, scheduled administration, and support as needed for covered services.
-        </p>
-<div class="grid-2">
-<div class="panel">
-<div class="panel-inner">
-<p class="panel-title">Included support focuses on</p>
-<ul class="panel-list">
-<li><span class="dot"></span><span>Continuous platform monitoring and alert review.</span></li>
-<li><span class="dot"></span><span>Security event response based on plan coverage.</span></li>
-<li><span class="dot"></span><span>Routine patching, maintenance, and administration.</span></li>
-<li><span class="dot"></span><span>Ticket-based remote support for covered services.</span></li>
-<li><span class="dot"></span><span>Scheduled changes such as onboarding, offboarding, account updates, and configuration changes.</span></li>
-</ul>
-</div>
-</div>
-<div class="panel">
-<div class="panel-inner">
-<p class="panel-title">Quoted separately when needed</p>
-<ul class="panel-list">
-<li><span class="dot"></span><span>After-hours support and emergency support outside the selected plan.</span></li>
-<li><span class="dot"></span><span>Major upgrades, migrations, new deployments, and one-time projects.</span></li>
-<li><span class="dot"></span><span>On-site service, cabling, hardware installation, and physical remediation work.</span></li>
-<li><span class="dot"></span><span>Out-of-scope support requests or excessive ad hoc support needs.</span></li>
-<li><span class="dot"></span><span>Incident response work beyond normal monitoring and triage.</span></li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="section" id="tools">
-<div class="wrap">
-<div class="kicker">Technology Stack</div>
-<h2 class="h2">Tools and environments we manage</h2>
-<p class="lead">
-          Blackfire uses proven managed service and security platforms while supporting the cloud providers, Microsoft services, and physical network equipment your business already uses.
-        </p>
-<div class="grid-2">
-<div class="card">
-<p class="name">Core managed service stack</p>
-<div class="credential-wrap" style="margin-top:14px">
-<span class="credential">Atera</span>
-<span class="credential">NinjaOne</span>
-<span class="credential">Blackpoint Cyber MDR</span>
-<span class="credential">Blackpoint Managed SIEM</span>
-<span class="credential">Securden Unified PAM</span>
-<span class="credential">AutoElevate</span>
-<span class="credential">Microsoft Defender</span>
-<span class="credential">Microsoft Intune</span>
-<span class="credential">Microsoft Entra ID</span>
-</div>
-</div>
-<div class="card">
-<p class="name">Platforms and infrastructure</p>
-<div class="credential-wrap" style="margin-top:14px">
-<span class="credential">Microsoft 365</span>
-<span class="credential">Azure</span>
-<span class="credential">AWS</span>
-<span class="credential">Google Cloud</span>
-<span class="credential">Google Workspace</span>
-<span class="credential">Cisco</span>
-<span class="credential">Fortinet</span>
-<span class="credential">Palo Alto</span>
-<span class="credential">Ubiquiti</span>
-<span class="credential">Meraki</span>
-<span class="credential">Aruba</span>
-<span class="credential">VMware</span>
-<span class="credential">Hyper-V</span>
-</div>
-</div>
-</div>
-</div>
-</section>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="Blackfire Systems LLC — home">
+        <img src="logo.png" alt="" width="40" height="49">
+        <span><strong>BLACKFIRE<span class="brand-accent">.</span></strong><small>SYSTEMS LLC</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Primary">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#rulithane">Rulithane</a>
+        <a href="#partnerships">Research &amp; partnerships</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-cta">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
 
-<section class="section" id="why">
-<div class="wrap">
-<div class="kicker">Why Blackfire</div>
-<h2 class="h2">Security-first managed services with real enterprise experience</h2>
-<p class="lead">
-          Blackfire combines managed IT operations with cybersecurity, enterprise architecture, compliance, and infrastructure experience across regulated and mission-critical environments.
-        </p>
-<div class="grid-2">
-<div class="panel">
-<div class="panel-inner">
-<p class="panel-title">Why businesses choose Blackfire</p>
-<ul class="bullets">
-<li>One partner for endpoints, cloud, cybersecurity, compliance, and network management.</li>
-<li>Security-first approach instead of basic break-fix IT support.</li>
-<li>Experience with Microsoft 365, Azure, Intune, Defender, Sentinel, Entra ID, CMMC, NIST, and enterprise networks.</li>
-<li>Clear support boundaries that keep monthly service predictable and sustainable.</li>
-<li>Practical recommendations shaped by real implementation work.</li>
-</ul>
-</div>
-</div>
-<div class="panel">
-<div class="panel-inner">
-<p class="panel-title">Credentials and trust markers</p>
-<div class="credential-wrap" style="margin-top:14px">
-<span class="credential">MSIT</span>
-<span class="credential">CISSP</span>
-<span class="credential">CGRC</span>
-<span class="credential">PMP</span>
-<span class="credential">CEH</span>
-<span class="credential">GSLC</span>
-<span class="credential">CCP</span>
-<span class="credential">CCA</span>
-</div>
-<p style="margin-top:14px;color:var(--muted);font-size:13px">
-                Background in cybersecurity, compliance, enterprise architecture, software development, secure infrastructure, and regulated technical environments.
-              </p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="section" id="contact">
-<div class="wrap">
-<div class="kicker">Contact</div>
-<h2 class="h2">Start with a focused assessment</h2>
-<p class="lead">
-          Tell us what you need managed: endpoints, Microsoft 365, cloud services, cybersecurity, network equipment, compliance, or the full environment. Blackfire will help define the right level of coverage.
-        </p>
-<div class="contact-box">
-<div class="grid-2">
-<div>
-<p class="panel-title">Direct contact</p>
-<ul class="panel-list">
-<li><span class="dot"></span><span><b>Email:</b> <a href="mailto:derrick.looney@blackfiresystemsllc.com">derrick.looney@blackfiresystemsllc.com</a></span></li>
-</ul>
-</div>
-<div>
-<p class="panel-title">Best fit engagements</p>
-<ul class="panel-list">
-<li><span class="dot"></span><span>Managed IT and endpoint management</span></li>
-<li><span class="dot"></span><span>Managed cybersecurity and monitoring</span></li>
-<li><span class="dot"></span><span>Cloud and Microsoft 365 administration</span></li>
-<li><span class="dot"></span><span>Network, firewall, VPN, and wireless management</span></li>
-<li><span class="dot"></span><span>Compliance and security documentation support</span></li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-</section>
-</main>
-<footer>
-<div class="wrap footgrid">
-<div>
-<div style="font-weight:900;color:var(--text)">Blackfire Systems LLC</div>
-<div style="color:var(--muted);margin-top:4px">Managed IT, Cybersecurity, Cloud, Network, and Compliance Services</div>
-<div style="margin-top:10px;font-size:12.5px">© <span id="y"></span> Blackfire Systems LLC. All rights reserved.</div>
-</div>
-<div style="text-align:right">
-<div style="font-size:12.5px">Email: <a href="mailto:derrick.looney@blackfiresystemsllc.com">derrick.looney@blackfiresystemsllc.com</a></div>
-</div>
-</div>
-</footer>
-<script>
-    document.getElementById('y').textContent = new Date().getFullYear();
-  </script>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="signal"></span> Cybersecurity research &amp; defense technology</p>
+          <h1>Engineering security for <em>mission-critical systems.</em></h1>
+          <p class="hero-description">Blackfire Systems is a cybersecurity research, software development, and defense technology company focused on building practical, secure solutions for complex and regulated environments.</p>
+          <div class="actions">
+            <a class="button primary" href="#rulithane">Explore Rulithane <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="#capabilities">Our capabilities <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Rulithane product concept: a connected cybersecurity compliance workflow">
+          <div class="visual-top">
+            <div class="visual-brand"><span class="product-symbol" aria-hidden="true">R</span><span>RULITHANE</span></div>
+            <span class="concept-tag"><span class="signal"></span> Product concept</span>
+          </div>
+          <div class="visual-main">
+            <div class="visual-side">
+              <span class="visual-label">WORKFLOW</span>
+              <span class="visual-nav active"><i></i> Assess</span>
+              <span class="visual-nav"><i></i> Findings</span>
+              <span class="visual-nav"><i></i> Evidence</span>
+              <span class="visual-nav"><i></i> Report</span>
+            </div>
+            <div class="visual-content">
+              <div class="visual-heading"><span>Security posture</span><span class="tiny-badge">Illustrative</span></div>
+              <div class="visual-card">
+                <p>Assessment lifecycle</p>
+                <div class="lifecycle">
+                  <span><b>01</b><small>Assess</small></span><span><b>02</b><small>Track</small></span><span><b>03</b><small>Document</small></span><span><b>04</b><small>Report</small></span>
+                </div>
+                <div class="lifecycle-track"><span></span><span></span><span></span><span></span></div>
+              </div>
+              <div class="visual-rows">
+                <div><span class="row-icon orange"></span><span>STIG assessments</span><span class="row-meta">Review</span></div>
+                <div><span class="row-icon"></span><span>Finding management</span><span class="row-meta">Track</span></div>
+                <div><span class="row-icon"></span><span>Authorization evidence</span><span class="row-meta">Organize</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="visual-bottom"><span>ASSESSMENT &nbsp;/&nbsp; EVIDENCE &nbsp;/&nbsp; AUTHORIZATION</span></div>
+        </div>
+      </div>
+      <div class="container hero-focus">
+        <a href="#cybersecurity-research">Cybersecurity research <span aria-hidden="true">↗</span></a>
+        <a href="#software-development">Secure software engineering <span aria-hidden="true">↗</span></a>
+        <a href="#defense-technology">Defense technology <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Core capabilities</p>
+          <h2>From research to<br class="desktop-break"> operational solutions.</h2>
+          <p>We focus on the intersection of cybersecurity, engineering, and mission needs: identifying technical problems, developing solutions, and advancing them toward practical use.</p>
+        </div>
+        <div class="capability-grid">
+          <article class="capability-card" id="cybersecurity-research">
+            <span class="capability-icon" aria-hidden="true">◎</span>
+            <h3>Cybersecurity research</h3>
+            <p>Research into security automation, compliance engineering, system assurance, vulnerability management, and evidence-driven security workflows.</p>
+            <ul class="detail-list"><li>Security assessment research</li><li>Risk and compliance automation</li><li>Technical feasibility and prototyping</li></ul>
+          </article>
+          <article class="capability-card" id="software-development">
+            <span class="capability-icon code-icon" aria-hidden="true">&lt;/&gt;</span>
+            <h3>Secure software development</h3>
+            <p>Design and development of specialized software that transforms complex technical and operational processes into usable, maintainable systems.</p>
+            <ul class="detail-list"><li>Enterprise applications and platforms</li><li>Workflow and data automation</li><li>Secure architecture and development</li></ul>
+          </article>
+          <article class="capability-card" id="defense-technology">
+            <span class="capability-icon" aria-hidden="true">◇</span>
+            <h3>Defense technology</h3>
+            <p>Technology development focused on defense and regulated environments, where security, traceability, operational reliability, and accountability matter.</p>
+            <ul class="detail-list"><li>Mission-oriented digital modernization</li><li>Cybersecurity and authorization workflows</li><li>Research-to-commercial transition</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section product-section" id="rulithane">
+      <div class="container product-layout">
+        <div class="product-intro">
+          <p class="eyebrow"><span class="signal"></span> Flagship product · In development</p>
+          <div class="product-name"><span class="product-symbol large" aria-hidden="true">R</span><h2>Rulithane<span class="brand-accent">.</span></h2></div>
+          <h3>Cybersecurity compliance, made manageable.</h3>
+          <p>Rulithane is Blackfire's first product commercialization initiative: a software platform being developed to bring security assessment, compliance findings, evidence management, and authorization documentation into a more connected workflow.</p>
+          <p>Designed with defense, government contractors, and regulated organizations in mind, Rulithane targets the manual effort and fragmented information that can complicate cybersecurity compliance.</p>
+          <a class="button primary" href="mailto:derrick.looney@blackfiresystemsllc.com?subject=Rulithane%20product%20inquiry">Discuss Rulithane <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="product-features">
+          <p class="features-title">Development focus</p>
+          <article class="feature"><div><h3>STIG assessment workflows</h3><p>Organize Security Technical Implementation Guide requirements and assessment activity.</p></div></article>
+          <article class="feature"><div><h3>Findings &amp; remediation tracking</h3><p>Connect identified gaps, corrective actions, and supporting evidence.</p></div></article>
+          <article class="feature"><div><h3>RMF &amp; authorization support</h3><p>Streamline the organization of security artifacts and authorization documentation.</p></div></article>
+          <article class="feature"><div><h3>Reporting &amp; visibility</h3><p>Improve visibility into assessment progress, outstanding issues, and compliance workflow status.</p></div></article>
+          <p class="product-disclaimer">Development objectives are subject to validation and change. Rulithane is intended to support compliance processes, not confer certification or authorization.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="partnerships">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Research &amp; commercialization</p>
+          <h2>Built to explore.<br class="desktop-break"> Developed to deliver.</h2>
+          <p>Blackfire is pursuing a research-to-commercialization strategy, with Rulithane as its initial product focus and opportunities to collaborate across the public and private sectors.</p>
+        </div>
+        <div class="research-grid">
+          <article class="research-card"><h3>Government research</h3><p>We are interested in Small Business Innovation Research (SBIR) and Small Business Technology Transfer (STTR) opportunities aligned to cybersecurity, defense technology, and software innovation.</p></article>
+          <article class="research-card"><h3>Industry collaboration</h3><p>We welcome discussions with defense contractors, integrators, research institutions, and technology partners on applied research and secure software solutions.</p></article>
+          <article class="research-card"><h3>Product validation</h3><p>We are interested in early feedback, use cases, technical evaluation, and pilot opportunities to inform product development and future commercialization.</p></article>
+        </div>
+        <div class="partnership-cta"><div><h3>Have a technical problem worth solving?</h3><p>Let's discuss the research challenge, mission need, or potential collaboration.</p></div><a class="button secondary" href="mailto:derrick.looney@blackfiresystemsllc.com?subject=Blackfire%20research%20partnership">Discuss a partnership <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container about-layout">
+        <div>
+          <p class="eyebrow">About Blackfire</p>
+          <h2>Security-first thinking.<br> Engineering-led execution.</h2>
+          <p>Blackfire Systems LLC brings together technical experience in cybersecurity, compliance, enterprise architecture, software development, secure infrastructure, and regulated environments.</p>
+          <p>Our focus is on developing technology that addresses real operational challenges, with an emphasis on security, practical implementation, and long-term usability.</p>
+        </div>
+        <div class="expertise-panel">
+          <h3>Technical foundation</h3>
+          <ul class="detail-list"><li>Cybersecurity, governance, and risk management</li><li>Secure systems and enterprise architecture</li><li>Software development and technical project delivery</li><li>Security controls, compliance, and regulated environments</li></ul>
+          <h4 class="credential-title">Professional qualifications</h4>
+          <div class="credentials" aria-label="Professional qualifications"><span>MSIT</span><span>CISSP</span><span>CGRC</span><span>PMP</span><span>CEH</span><span>GSLC</span><span>CCP</span><span>CCA</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container contact-layout">
+        <div>
+          <p class="eyebrow">Connect with Blackfire</p>
+          <h2>Let's build what comes next.</h2>
+          <p>For Rulithane inquiries, research opportunities, product feedback, or potential government and industry collaboration, contact us directly.</p>
+          <a class="button primary" href="mailto:derrick.looney@blackfiresystemsllc.com?subject=Blackfire%20Systems%20inquiry">Get in touch <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="contact-details"><p class="visual-label">DIRECT CONTACT</p><h3>Blackfire Systems LLC</h3><a href="mailto:derrick.looney@blackfiresystemsllc.com">derrick.looney@blackfiresystemsllc.com</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <a class="brand" href="#top" aria-label="Blackfire Systems LLC — back to top">
+        <img src="logo.png" alt="" width="34" height="42">
+        <span><strong>BLACKFIRE<span class="brand-accent">.</span></strong><small>SYSTEMS LLC</small></span>
+      </a>
+      <p>Cybersecurity research · Software development · Defense technology</p>
+      <p class="copyright">© <span id="year">2026</span> Blackfire Systems LLC.</p>
+    </div>
+  </footer>
 </body>
 </html>
