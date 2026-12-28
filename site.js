@@ -19,7 +19,7 @@ if (toggle && nav) {
       toggle.focus();
     }
   });
-  window.matchMedia("(min-width:821px)").addEventListener("change", event => {
+  window.matchMedia("(min-width:961px)").addEventListener("change", event => {
     if (event.matches) setMenu(false);
   });
 }
