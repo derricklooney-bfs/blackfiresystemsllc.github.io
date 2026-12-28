@@ -136,3 +136,50 @@
   .tour-footer{flex-direction:column;align-items:stretch;gap:9px}.tour-footer-actions{justify-content:space-between}
   .tour-action-row button{max-width:100%;white-space:normal}
 }
+
+/* Full role explorer — compact grouped navigation, record detail, guided actions. */
+.tour-role {border-left:1px solid #4a4d57;padding-left:15px;margin-right:auto}
+.tour-role span {display:block;font-size:9px;letter-spacing:.09em;color:#a5adba}
+.tour-role b {display:block;font-size:12px;color:#f2f4fa}
+.tour-intro .inline-accent {color:#ffb196}
+.role-nav-group {border-bottom:1px solid #363b46;padding:2px 0 5px;min-width:0}
+.role-nav-group summary {display:flex;align-items:center;gap:6px;cursor:pointer;color:#c9cfda;padding:7px 4px;font-size:11px;font-weight:750;list-style:none}
+.role-nav-group summary::-webkit-details-marker {display:none}
+.role-nav-group summary::before {content:"›";font-size:17px;line-height:1;color:#ffb393}
+.role-nav-group[open] summary::before {content:"⌄"}
+.role-nav-group summary:focus-visible,.role-tab:focus-visible {outline:2px solid #e68153;outline-offset:2px}
+.role-nav-count {margin-left:auto;color:#aab2c0;font-size:10px;font-variant-numeric:tabular-nums}
+.role-nav-list {display:grid;gap:3px;margin-bottom:5px}
+#tour-steps .role-nav-button {padding:7px 5px;width:100%;line-height:1.3}
+#tour-steps .role-nav-button .step-marker {width:20px;height:20px}
+.role-nav-group:has([aria-current="step"]) summary {color:#ffbc9b}
+.role-sample {padding:16px}
+.role-record {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.role-record-cell {padding:12px;background:#f3f5f8;border:1px solid #dde3eb;border-radius:5px;min-width:0}
+.role-record-cell span,.role-detail-label {font-size:10px;font-weight:750;color:#617188;letter-spacing:.07em;display:block;margin:0 0 5px}
+.role-record-cell strong {font-size:15px;line-height:1.35;display:block;color:#283548;overflow-wrap:anywhere}
+.role-subtabs {display:flex;gap:3px;border-bottom:1px solid #d5dce7;margin-bottom:13px}
+.role-tab {background:transparent;color:#526279;font:inherit;font-size:12px;font-weight:700;border:0;border-bottom:2px solid transparent;padding:9px 14px;cursor:pointer}
+.role-tab[aria-pressed="true"] {border-color:#a84124;color:#96391e}
+.role-tab:hover {background:#f3f5f8}
+.role-tab-view {min-width:0}
+.role-workflow-head {display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:6px;color:#536478}
+.role-workflow-head strong {color:#25364e;font-size:13px}
+.role-task {display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:start;padding:10px 8px;border-top:1px solid #e3e8ef;min-width:0}
+.role-task.is-active {background:#fff4ee;border:1px solid #e8b59f;border-radius:5px;margin:4px 0 0}
+.role-task-icon {border:1px solid #bac5d5;border-radius:50%;width:23px;height:23px;display:grid;place-items:center;color:#576980;font-size:11px;font-weight:750;margin-top:1px}
+.role-task.is-active .role-task-icon {background:#a84124;color:#fff;border-color:#a84124}
+.role-task.is-done .role-task-icon {background:#e0f1e8;color:#286342;border-color:#b2d6c0}
+.role-task-body {min-width:0}
+.role-task-body strong {font-size:13px;display:block;line-height:1.5;color:#2e3d51;overflow-wrap:anywhere}
+.role-task-body p {font-size:12px;color:#53647b;line-height:1.5;margin:5px 0 0}
+.role-task-state {color:#67788c;font-size:11px;white-space:nowrap;margin-top:4px}
+.role-actor {display:block;color:#764b12;font-weight:650;font-size:11px;margin-top:3px}
+.role-task .tour-btn {white-space:normal;max-width:130px;font-size:11px}
+.role-guard {margin-bottom:14px}
+.role-detail-text {font-size:14px;color:#283548;font-weight:650;margin:0 0 14px}
+.role-history-item {padding:9px 2px;border-top:1px solid #dce3eb;display:grid;gap:4px;font-size:12px}
+.role-history-item strong {color:#2d3c52}
+.role-history-item span {color:#606f83}
+@media(max-width:760px){#tour-steps:has(.role-nav-group){grid-template-columns:1fr;gap:0}.role-nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.tour-role{margin:0;padding-left:10px}.role-nav-group summary{font-size:12px}}
+@media(max-width:480px){.tour-role{padding-left:0;border:0}.role-record{grid-template-columns:1fr;gap:6px}.role-task{grid-template-columns:23px minmax(0,1fr);gap:7px;padding:9px 6px}.role-task .tour-btn,.role-task-state{grid-column:2;justify-self:start;max-width:100%}.role-sample{padding:11px}.role-tab{padding:9px 11px}.role-nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
