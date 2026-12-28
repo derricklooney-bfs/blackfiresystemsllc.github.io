@@ -1,4 +1,4 @@
-# Blackfire Systems — Website V5
+# Blackfire Systems — Website V5.1 — cache-safe release
 ## Connected Functional Tester product demonstration + security hardening
 
 Static GitHub Pages source. Copy the contents (including hidden .github and
@@ -7,12 +7,42 @@ preserve the repository's .git directory. Review the changes, commit and push to
 main through your normal release process. GitHub Pages must use **GitHub Actions**
 as the publishing source.
 
+## V5.1 stylesheet / loading fix
+
+The live V5 homepage, product overview, and interactive demo rendered in a fresh
+browser, but some browsers can retain stale CSS/JS at reused asset URLs. If the
+old page displays plain HTML or remains at “Loading the demonstration…”, open
+that exact page in an incognito window, or use Ctrl+Shift+R. This is not a change
+to the approved visual design or demo workflow.
+
+The new release uses content-derived, immutable filenames for each stylesheet
+and script, retaining SHA-384 subresource integrity. Previous V5 unversioned
+assets are retained byte-for-byte in this release so older HTML remains usable.
+The full tour data and logic are bundled into one tested runtime. JavaScript
+tags explicitly opt out of Cloudflare Rocket Loader rewriting. The initial
+placeholder now offers a recovery link if JavaScript cannot start.
+
+**Deployment:** replace/merge the FULL project into the repository root,
+including all new fingerprinted files, asset-release.json, .gitattributes,
+and the existing .github folder. Push to main and await the Pages deployment.
+Do not copy only tour.html or delete the versioned assets. If using Cloudflare,
+purge cached HTML after successful deployment if an old page remains visible;
+do not disable CSP or SRI to make the page load. Cloudflare's documented
+Rocket Loader exclusions are included in the markup; its dashboard settings
+have not been changed.
+
+If the tour still does not initialize after this deployment, capture the first
+red error under Chrome DevTools (F12) > Console and the failed request under
+Network. An integrity mismatch, 404, CSP refusal and JavaScript runtime error
+require different corrections.
+
 ## Local preview and checks
 
 PowerShell from the directory containing index.html:
 
 ```powershell
 py scripts/security_check.py
+py scripts/test-asset-release.py
 node scripts/test-role-tour.cjs
 node scripts/test-role-dom.cjs
 node scripts/test-quick-tour.cjs
@@ -22,9 +52,12 @@ py -m http.server 8080
 Open http://localhost:8080/. No package installation is required. Node.js is used
 for tests only; the site uses browser-native HTML, CSS and JavaScript.
 
-After intentionally changing a local JavaScript or stylesheet, refresh the SRI
-hashes with `py scripts/security_check.py --refresh-integrity`, then validate.
-GitHub Actions only validates and does not silently refresh hashes.
+After intentionally changing a canonical JavaScript or stylesheet, run
+`py scripts/security_check.py --refresh-integrity` to normalize text line endings,
+generate the combined tour runtime, update the immutable asset filenames and
+refresh HTML/SRI references. Do not manually edit a fingerprinted file. Keep
+retained versions in asset-release.json for cached older pages. GitHub Actions
+only validates and does not silently refresh hashes.
 See SECURITY-HARDENING.md for deployment and account safeguards.
 
 ## Pages

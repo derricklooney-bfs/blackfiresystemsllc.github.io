@@ -1,0 +1,185 @@
+/* Stateful training-only public product tour. */
+.tour-intro {background:radial-gradient(ellipse at 80% 10%,#492c2260,transparent 60%),#111419;padding:44px 0 39px}
+.back-link {display:inline-block;margin-bottom:20px;color:#b9bec8;text-decoration:none;font-size:13px}
+.back-link:hover {color:var(--accent-bright)}
+.tour-intro-grid {display:grid;grid-template-columns:1.55fr .45fr;gap:32px;align-items:end}
+.tour-intro h1 {font-size:clamp(37px,4.3vw,56px);margin:0 0 15px}
+.tour-intro-grid p {font-size:15px;color:#bec3cf;max-width:750px;line-height:1.7;margin:0}
+.tour-intro-meta {border-left:2px solid var(--accent);padding-left:15px;display:grid;gap:5px}
+.tour-intro-meta strong {font-size:14px;color:#f3f4f5}
+.tour-intro-meta span {font-size:12px;color:#b6bac5}
+.tour-area {padding:12px 0 65px;background:#111419}
+.tour-shell {border:1px solid #505561;border-radius:10px;background:#181c23;box-shadow:0 24px 65px #0007;overflow:hidden}
+.tour-top {display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 18px;background:#1b1f27;border-bottom:1px solid #3b424d}
+.tour-product-brand {display:flex;align-items:center;gap:9px}
+.tour-product-brand .product-symbol {width:33px;height:33px;font-size:21px;flex:none}
+.tour-product-brand strong,.tour-product-brand small {display:block;line-height:1.5}
+.tour-product-brand strong {font-size:13px;letter-spacing:.1em;color:#f7f7f8}
+.tour-product-brand small {font-size:11px;color:#aab0be}
+.tour-boundary {border-left:1px solid #4a4d57;margin-right:auto;padding-left:15px}
+.tour-boundary span {font-size:9px;letter-spacing:.09em;color:#a5adba;display:block}
+.tour-boundary b {font-size:12px;display:block;color:#f2f4fa}
+.tour-preview {font-size:11px;color:#c1c6d2;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.tour-preview .signal {width:5px;height:5px}
+.tour-body {display:grid;grid-template-columns:236px minmax(0,1fr)}
+.tour-side {background:#161922;border-right:1px solid #424854;padding:20px 13px;min-width:0}
+.tour-progress {padding:2px 7px 18px}
+.tour-progress>div {display:flex;flex-direction:column;gap:4px}
+.tour-progress b {font-size:14px;font-weight:750}
+.tour-progress span {font-size:11px;color:#b9bec9}
+.tour-progress progress {display:block;appearance:none;border:0;width:100%;height:5px;background:#363b48;border-radius:4px;margin-top:10px;color:var(--accent)}
+.tour-progress progress::-webkit-progress-bar {background:#363b48;border-radius:4px}
+.tour-progress progress::-webkit-progress-value {background:var(--accent);border-radius:4px}
+.tour-progress progress::-moz-progress-bar {background:var(--accent);border-radius:4px}
+#tour-steps {display:grid;gap:5px}
+#tour-steps button {display:flex;align-items:center;gap:9px;text-align:left;border:1px solid transparent;background:#181c23;color:#d6dbe4;border-radius:5px;padding:10px 7px;font-size:12px;cursor:pointer;line-height:1.3}
+#tour-steps button:not(:disabled):hover {border-color:#76574a;background:#2b2524}
+#tour-steps button[aria-current="step"] {background:#392823;border-color:#d16d4967;color:#ffc1a8}
+#tour-steps button:disabled {color:#818996;cursor:not-allowed;opacity:.75}
+.step-marker {display:grid;place-items:center;width:22px;height:22px;flex:none;border:1px solid #626977;border-radius:50%;font-size:10px;font-weight:750;color:#b5bdcb}
+#tour-steps button[aria-current="step"] .step-marker {background:#ff7442;color:#191613;border-color:#ff7442}
+.tour-side-note {margin:26px 7px 0;border-top:1px solid #353b48;padding-top:16px}
+.tour-side-note strong {font-size:12px}
+.tour-side-note p {font-size:11px;line-height:1.55;color:#aeb6c3;margin:6px 0 12px}
+.tour-reset {cursor:pointer;font-size:12px;color:#ffab8d;background:transparent;border:1px solid #5b4a45;padding:6px 9px;border-radius:4px}
+.tour-reset:hover {border-color:var(--accent)}
+.tour-main {background:#edf0f4;color:#252d3a;color-scheme:light;padding:26px;min-width:0;display:flex;flex-direction:column;min-height:610px}
+#tour-panel {flex:1;min-width:0}
+.tour-placeholder {color:#5a6577;padding:30px}
+.tour-panel-head {margin-bottom:18px}
+.tour-panel-head p {font-size:10px;letter-spacing:.09em;color:#68758a;font-weight:750;margin:0 0 7px}
+.tour-panel-head h2 {font-size:clamp(24px,3.5vw,34px);letter-spacing:-.038em;color:#222a38;margin-bottom:6px;outline:none}
+.tour-panel-head span {font-size:13px;line-height:1.6;color:#59677b}
+.tour-card {background:#fff;border:1px solid #cfd7e3;border-radius:6px;padding:16px;margin-bottom:13px;min-width:0}
+.tour-card-title {display:flex;justify-content:space-between;gap:9px;align-items:center;margin-bottom:14px}
+.tour-card h3 {font-size:17px;letter-spacing:-.01em;color:#273247;margin:0}
+.tour-pill {font-size:10px;font-weight:700;border-radius:100px;padding:4px 8px;display:inline-flex;align-items:center;white-space:nowrap}
+.tour-pill.neutral {background:#e4e9f0;color:#48566d}
+.tour-pill.green {background:#e0f1e8;color:#286342}
+.tour-pill.amber {background:#fff0d6;color:#7a4d04}
+.tour-pill.red {background:#f9e1df;color:#982e28}
+.tour-file {display:flex;gap:12px;align-items:center;margin:0 0 14px;min-width:0}
+.tour-file-mark {display:grid;place-items:center;width:43px;height:43px;flex:none;background:#edf1f8;border:1px solid #d1dbe7;border-radius:5px;color:#525f74;font-size:11px;font-weight:750}
+.tour-file b {font-size:14px;display:block;color:#253348;overflow-wrap:anywhere}
+.tour-file small {display:block;font-size:12px;color:#61718a;line-height:1.4}
+.tour-btn {font:inherit;font-size:12px;font-weight:750;border-radius:4px;padding:9px 13px;cursor:pointer;transition:background .15s;min-height:38px}
+.tour-btn.solid {border:1px solid #b84e2e;background:#a84124;color:#fff}
+.tour-btn.solid:hover:not(:disabled) {background:#873319}
+.tour-btn.ghost {background:#fff;border:1px solid #bcc6d4;color:#37455a}
+.tour-btn.ghost:hover:not(:disabled) {background:#e8edf3}
+.tour-btn:disabled {background:#e2e6ec;border:1px solid #cdd3dc;color:#818a98;cursor:not-allowed}
+.tour-field-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;margin-top:13px;margin-bottom:15px}
+.tour-field-row>button{justify-self:start}
+.tour-field {display:grid;gap:6px;min-width:0}
+.tour-field>span {font-size:11px;font-weight:750;color:#58667b}
+.tour-field select,.field-value {min-width:0;width:100%;font:inherit;font-size:13px;border:1px solid #c4cfdd;border-radius:4px;padding:9px 10px;color:#27364c;background:#f7f9fc;min-height:40px}
+.tour-field select:focus-visible,.tour-check input:focus-visible {outline:2px solid #b84e2e;outline-offset:3px}
+.tour-field select:disabled {color:#687487;background:#edf0f5}
+.field-value {font-weight:650;display:block}
+.tour-action-row {display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.tour-callout {border-left:3px solid #b75d3f;border-top:1px solid #d3d9e2;border-right:1px solid #d3d9e2;border-bottom:1px solid #d3d9e2;background:#f7f8fa;border-radius:4px;padding:12px 14px;color:#4d5a6f;margin:3px 0 15px}
+.tour-callout strong {font-size:12px;color:#26374d}
+.tour-callout p {font-size:12px;margin:4px 0 0;line-height:1.65}
+.tour-metrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 13px}
+.tour-metrics>div {background:#fff;border:1px solid #d1dae5;border-radius:5px;padding:12px;min-width:0}
+.tour-metrics small {font-size:11px;color:#63718a;display:block;line-height:1.3}
+.tour-metrics b {font-size:27px;display:block;color:#2b3749;line-height:1.4}
+.tour-table-scroll {max-width:100%;overflow-x:auto;margin-bottom:9px}
+.tour-table {border-collapse:collapse;width:100%;min-width:410px;font-size:12px;text-align:left}
+.tour-table th {background:#edf1f6;font-size:10px;text-transform:uppercase;letter-spacing:.025em;color:#66738a;text-align:left;padding:9px;white-space:nowrap}
+.tour-table td {color:#3e4c60;padding:11px 9px;border-bottom:1px solid #e4e8ed;line-height:1.4}
+.tour-table td:first-child {font-weight:700;color:#29384c}
+.tour-table tr:last-child td {border:none}
+.tour-tags {display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 15px}
+.tour-tags span {font-size:11px;padding:5px 8px;border-radius:4px;background:#eef2f7;border:1px solid #d7dfe9;color:#46556a}
+.tour-check {display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#47566b;line-height:1.5;margin:11px 0;cursor:pointer}
+.tour-check input {width:16px;height:16px;margin:2px 0 0;flex:none;accent-color:#a84124}
+.tour-body-copy {font-size:13px;color:#5b697e;margin-bottom:12px;line-height:1.6}
+.tour-review {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.tour-review div {background:#f4f6f8;border:1px solid #d9dfe7;border-radius:4px;padding:10px}
+.tour-review small,.tour-review b {display:block;font-size:12px;color:#596980}
+.tour-review b {font-size:13px;color:#303e51}
+.tour-rmf {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:13px}
+.tour-rmf span {font-size:10px;background:#edf2f7;border:1px solid #d4deea;text-align:center;border-radius:4px;padding:7px 3px;color:#647187;font-weight:650}
+.tour-rmf .current {background:#fff0e8;border-color:#f1b9a5;color:#913b21}
+.tour-confirm {font-size:13px;color:#2d7047;background:#edf7ef;border:1px solid #d0e6d6;padding:9px 11px;border-radius:4px;margin:13px 0 0}
+.tour-footer {border-top:1px solid #cbd4e0;padding-top:14px;margin-top:3px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.tour-live {font-size:12px;color:#386548;font-weight:650;line-height:1.5;min-width:0;min-height:24px}
+.tour-live.error {color:#a13e2d}
+.tour-footer-actions {display:flex;gap:8px;flex:none}
+.tour-completed {margin-bottom:14px;background:#edf8f0;border:1px solid #bdd8c4;border-radius:6px;padding:17px}
+.tour-completed-head {display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.tour-completed-head>span {width:35px;height:35px;flex:none;border-radius:50%;background:#31734a;color:white;display:grid;place-items:center;font-weight:800;font-size:20px}
+.tour-completed-head h3 {margin:0;color:#29623d;font-size:19px}
+.tour-completed-head p {color:#527461;font-size:12px;margin:2px 0 0}
+.tour-completed ul {font-size:12px;color:#3b6550;padding-left:18px;line-height:1.7;margin:8px 0 15px}
+.tour-below {display:flex;justify-content:space-between;gap:20px;align-items:start;margin-top:16px}
+.tour-below p {color:#aeb4bf;font-size:12px;line-height:1.7;margin:0;max-width:790px}
+.tour-below .text-link {margin:0;white-space:nowrap;font-size:12px}
+@media(max-width:960px){.tour-body{grid-template-columns:193px minmax(0,1fr)}.tour-main{padding:20px}#tour-steps button{font-size:11px}.tour-side{padding-inline:10px}}
+@media(max-width:760px){
+  .tour-intro-grid {grid-template-columns:1fr;gap:16px}
+  .tour-body {grid-template-columns:1fr}.tour-side{border-right:0;border-bottom:1px solid #3b414c;padding:12px}
+  .tour-progress{padding:0 0 8px}.tour-progress>div{flex-direction:row;justify-content:space-between;align-items:center}.tour-progress progress{margin-top:6px}
+  #tour-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}#tour-steps button{padding:6px;line-height:1.3}
+  .tour-side-note {margin:9px 0 0;padding-top:9px;display:flex;align-items:center;justify-content:space-between;gap:10px}.tour-side-note p{display:none}
+  .tour-main{min-height:0;padding:17px}
+  .tour-below{flex-direction:column;gap:10px}.tour-below .text-link{white-space:normal}
+}
+@media(max-width:480px){
+  .tour-intro{padding:31px 0 25px}.tour-intro h1{font-size:39px}
+  .tour-top{padding:11px;gap:9px;flex-wrap:wrap}.tour-preview{flex-basis:100%}.tour-boundary{margin-left:auto;margin-right:0;padding-left:8px}
+  .tour-product-brand strong{font-size:12px}.tour-product-brand small{font-size:9px}.tour-boundary span{font-size:8px}
+  .tour-main{padding:13px 10px}.tour-card{padding:12px}.tour-card-title{flex-wrap:wrap;gap:7px}.tour-card-title h3{font-size:15px}
+  .tour-field-row,.tour-review{grid-template-columns:1fr;gap:10px}.tour-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.tour-metrics>div{padding:9px}.tour-metrics b{font-size:25px}
+  .tour-rmf {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tour-footer{flex-direction:column;align-items:stretch;gap:9px}.tour-footer-actions{justify-content:space-between}
+  .tour-action-row button{max-width:100%;white-space:normal}
+}
+
+/* Full role explorer — compact grouped navigation, record detail, guided actions. */
+.tour-role {border-left:1px solid #4a4d57;padding-left:15px;margin-right:auto}
+.tour-role span {display:block;font-size:9px;letter-spacing:.09em;color:#a5adba}
+.tour-role b {display:block;font-size:12px;color:#f2f4fa}
+.tour-intro .inline-accent {color:#ffb196}
+.role-nav-group {border-bottom:1px solid #363b46;padding:2px 0 5px;min-width:0}
+.role-nav-group summary {display:flex;align-items:center;gap:6px;cursor:pointer;color:#c9cfda;padding:7px 4px;font-size:11px;font-weight:750;list-style:none}
+.role-nav-group summary::-webkit-details-marker {display:none}
+.role-nav-group summary::before {content:"›";font-size:17px;line-height:1;color:#ffb393}
+.role-nav-group[open] summary::before {content:"⌄"}
+.role-nav-group summary:focus-visible,.role-tab:focus-visible {outline:2px solid #e68153;outline-offset:2px}
+.role-nav-count {margin-left:auto;color:#aab2c0;font-size:10px;font-variant-numeric:tabular-nums}
+.role-nav-list {display:grid;gap:3px;margin-bottom:5px}
+#tour-steps .role-nav-button {padding:7px 5px;width:100%;line-height:1.3}
+#tour-steps .role-nav-button .step-marker {width:20px;height:20px}
+.role-nav-group:has([aria-current="step"]) summary {color:#ffbc9b}
+.role-sample {padding:16px}
+.role-record {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.role-record-cell {padding:12px;background:#f3f5f8;border:1px solid #dde3eb;border-radius:5px;min-width:0}
+.role-record-cell span,.role-detail-label {font-size:10px;font-weight:750;color:#617188;letter-spacing:.07em;display:block;margin:0 0 5px}
+.role-record-cell strong {font-size:15px;line-height:1.35;display:block;color:#283548;overflow-wrap:anywhere}
+.role-subtabs {display:flex;gap:3px;border-bottom:1px solid #d5dce7;margin-bottom:13px}
+.role-tab {background:transparent;color:#526279;font:inherit;font-size:12px;font-weight:700;border:0;border-bottom:2px solid transparent;padding:9px 14px;cursor:pointer}
+.role-tab[aria-pressed="true"] {border-color:#a84124;color:#96391e}
+.role-tab:hover {background:#f3f5f8}
+.role-tab-view {min-width:0}
+.role-workflow-head {display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:6px;color:#536478}
+.role-workflow-head strong {color:#25364e;font-size:13px}
+.role-task {display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:start;padding:10px 8px;border-top:1px solid #e3e8ef;min-width:0}
+.role-task.is-active {background:#fff4ee;border:1px solid #e8b59f;border-radius:5px;margin:4px 0 0}
+.role-task-icon {border:1px solid #bac5d5;border-radius:50%;width:23px;height:23px;display:grid;place-items:center;color:#576980;font-size:11px;font-weight:750;margin-top:1px}
+.role-task.is-active .role-task-icon {background:#a84124;color:#fff;border-color:#a84124}
+.role-task.is-done .role-task-icon {background:#e0f1e8;color:#286342;border-color:#b2d6c0}
+.role-task-body {min-width:0}
+.role-task-body strong {font-size:13px;display:block;line-height:1.5;color:#2e3d51;overflow-wrap:anywhere}
+.role-task-body p {font-size:12px;color:#53647b;line-height:1.5;margin:5px 0 0}
+.role-task-state {color:#67788c;font-size:11px;white-space:nowrap;margin-top:4px}
+.role-actor {display:block;color:#764b12;font-weight:650;font-size:11px;margin-top:3px}
+.role-task .tour-btn {white-space:normal;max-width:130px;font-size:11px}
+.role-guard {margin-bottom:14px}
+.role-detail-text {font-size:14px;color:#283548;font-weight:650;margin:0 0 14px}
+.role-history-item {padding:9px 2px;border-top:1px solid #dce3eb;display:grid;gap:4px;font-size:12px}
+.role-history-item strong {color:#2d3c52}
+.role-history-item span {color:#606f83}
+@media(max-width:760px){#tour-steps:has(.role-nav-group){grid-template-columns:1fr;gap:0}.role-nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.tour-role{margin:0;padding-left:10px}.role-nav-group summary{font-size:12px}}
+@media(max-width:480px){.tour-role{padding-left:0;border:0}.role-record{grid-template-columns:1fr;gap:6px}.role-task{grid-template-columns:23px minmax(0,1fr);gap:7px;padding:9px 6px}.role-task .tour-btn,.role-task-state{grid-column:2;justify-self:start;max-width:100%}.role-sample{padding:11px}.role-tab{padding:9px 11px}.role-nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}}

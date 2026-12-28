@@ -25,7 +25,7 @@ for(const id of ["tour-app","app-nav","app-tabs","app-content","app-feedback","a
 let downloads=0;
 const document={body,createElement:tag=>new Node(tag),getElementById:id=>ids[id]||null};
 const sandbox=vm.createContext({document,HTMLElement:Node,Blob,URL:{createObjectURL:()=>{downloads++;return "blob:fictional";},revokeObjectURL(){}},window:{setTimeout:fn=>fn()}});
-for(const file of ["tour-data.js","tour.js"])vm.runInContext(fs.readFileSync(path.join(__dirname,"..",file),"utf8"),sandbox);
+for(const file of ["tour-runtime.js"])vm.runInContext(fs.readFileSync(path.join(__dirname,"..",file),"utf8"),sandbox);
 const D=require("../tour-data.js"),panel=ids["app-content"],nav=ids["app-nav"],tabs=ids["app-tabs"];
 const buttons=n=>n.querySelectorAll("button");
 const exact=(n,label)=>{const b=buttons(n).find(x=>x.textContent.trim()===label);assert(b,"Button missing: "+label+"; available: "+buttons(n).map(x=>x.textContent).join(" | "));return b;};

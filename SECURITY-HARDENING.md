@@ -1,5 +1,5 @@
 # Blackfire static website security release
-## Controls included in V5
+## Controls included in V5.1
 
 - All ten HTML pages require a restrictive meta Content Security Policy. The
   default is deny; only same-origin scripts, styles and images are allowed.
@@ -8,10 +8,18 @@
 - SHA-384 Subresource Integrity on all script and stylesheet references; the
   static validator verifies each hash, disallows inline handlers/active embeds,
   external asset loads and unlisted sources. It also checks link targets.
-- No external analytics, remote libraries, account system, browser persistence,
+- Content-derived immutable CSS/JS names prevent mixing cached asset releases;
+  fingerprint and SRI validation run before publishing, with explicit retained
+  copies for previous fingerprinted HTML. Tour data and script are bundled.
+  CDN script rewriting is opted out using data-cfasync=false. Security
+  policies are unchanged.
+- Source project includes no external analytics, remote libraries, account system, browser persistence,
   live application endpoint, or server-side data processing. The full role
   tour uses DOM textContent and fixed locally defined actions, no HTML injection.
   The older quick tour uses fixed templates and escaped fictional values.
+  A Cloudflare Insights script tag was observed on the live V5 page; it is not
+  in this source package. Hosting-layer analytics/rewrites should be reviewed
+  separately in Cloudflare if a no-third-party-scripts policy is desired.
 - All pages set no-referrer before loading subresources.
 - Separate read-only validation job and Pages/OIDC deployment permissions;
   full commit SHA-pinned GitHub-maintained actions, no persisted checkout

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate and optionally stage the exact public files. Standard library only."""
-import argparse, base64, hashlib, re, shutil
+import argparse, base64, hashlib, json, re, shutil
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
@@ -8,9 +8,17 @@ from datetime import datetime, timezone
 
 ROOT=Path(__file__).resolve().parent.parent
 PAGES="index.html products.html rulithane.html tour.html quick-tour.html research.html government.html about.html contact.html 404.html".split()
-CSS="styles.css corporate.css product.css tour.css app-tour.css".split()
-JS="site.js product.js tour-data.js tour.js quick-tour.js".split()
-PUBLIC=set(PAGES+CSS+JS+["logo.png","assets/mission-lab.jpg","assets/research-lab.jpg","CNAME","robots.txt","sitemap.xml",".well-known/security.txt"])
+CSS_SOURCE="styles.css corporate.css product.css tour.css app-tour.css".split()
+JS_SOURCE="site.js product.js quick-tour.js tour-runtime.js".split()
+LEGACY_JS=["tour-data.js","tour.js"]
+SOURCES=CSS_SOURCE+JS_SOURCE
+# Canonical filenames are retained for cached V5 HTML; new HTML uses fingerprints.
+BASE_PUBLIC=set(PAGES+SOURCES+LEGACY_JS+["logo.png","assets/mission-lab.jpg","assets/research-lab.jpg","CNAME","robots.txt","sitemap.xml",".well-known/security.txt"])
+MANIFEST=ROOT/"asset-release.json"
+PUBLIC=set(BASE_PUBLIC)
+CURRENT={}
+CSS=list(CSS_SOURCE)
+JS=list(JS_SOURCE)+LEGACY_JS
 CSP="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'"
 DOMAIN="blackfiresystemsllc.com"
 CONTACT="derrick.looney@blackfiresystemsllc.com"
@@ -25,6 +33,50 @@ def safe_path(relative):
     return p
 def integrity(relative):
     return "sha384-"+base64.b64encode(hashlib.sha384(safe_path(relative).read_bytes()).digest()).decode()
+def fingerprint(source,data):
+    p=Path(source)
+    return p.stem+"."+hashlib.sha256(data).hexdigest()[:20]+p.suffix
+def source_for(name):
+    if name in SOURCES:return name
+    for source in SOURCES:
+        p=Path(source)
+        if re.fullmatch(re.escape(p.stem)+r"\.[0-9a-f]{20}"+re.escape(p.suffix),name):return source
+    raise ValueError(f"unrecognized fingerprinted asset: {name}")
+def read_manifest():
+    check(not MANIFEST.is_symlink(),"symlink denied: asset-release.json")
+    if not MANIFEST.exists():return {"current":{},"retained":[]}
+    data=json.loads(MANIFEST.read_text(encoding="utf-8"))
+    check(isinstance(data,dict) and set(data)=={"current","retained"},"invalid asset manifest")
+    check(isinstance(data["current"],dict) and isinstance(data["retained"],list),"invalid asset manifest fields")
+    check(all(isinstance(n,str) for n in data["retained"]),"invalid retained asset names")
+    check(set(data["current"]).issubset(SOURCES) and all(isinstance(n,str) for n in data["current"].values()),"invalid current asset mapping")
+    check(len(set(data["retained"]))==len(data["retained"]),"duplicate retained asset")
+    return data
+def verify_fingerprint(name):
+    src=source_for(name)
+    check(name!=src,f"unversioned name in fingerprint manifest: {name}")
+    p=safe_path(name)
+    check(fingerprint(src,p.read_bytes())==name,f"fingerprint mismatch: {name}")
+    return src
+def runtime_bytes():
+    # Two reviewed modules in a deterministic bundle; source modules stay
+    # separately testable and legacy filenames remain available for V5 HTML.
+    return safe_path("tour-data.js").read_bytes()+b"\n;\n"+safe_path("tour.js").read_bytes()+b"\n"
+def configure():
+    global CURRENT, PUBLIC, CSS, JS
+    check(safe_path("tour-runtime.js").read_bytes()==runtime_bytes(),"tour bundle stale; run --refresh-integrity")
+    manifest=read_manifest()
+    check(set(manifest["current"])==set(SOURCES),"missing current asset mapping; run --refresh-integrity")
+    retained=set(manifest["retained"])
+    check(set(manifest["current"].values()).issubset(retained),"current files missing from retention list")
+    for name in retained:verify_fingerprint(name)
+    for source,name in manifest["current"].items():
+        check(source_for(name)==source,"asset source mapping mismatch")
+        check(name==fingerprint(source,safe_path(source).read_bytes()),f"{source}: current fingerprint stale; run --refresh-integrity")
+    CURRENT=manifest["current"]
+    PUBLIC=BASE_PUBLIC|retained
+    CSS=CSS_SOURCE+sorted(n for n in retained if n.endswith(".css"))
+    JS=JS_SOURCE+LEGACY_JS+sorted(n for n in retained if n.endswith(".js"))
 def local_path(url,page):
     u=urlsplit(url)
     check(not u.scheme and not u.netloc and not u.query and "\\" not in url,f"{page}: disallowed local URL: {url}")
@@ -33,19 +85,46 @@ def local_path(url,page):
     check(p in PUBLIC,f"{page}: unlisted/missing URL: {url}")
     return p,unquote(u.fragment)
 def refresh():
-    # Explicit maintenance only: CI checks hashes, never rewrites them.
+    # Explicit maintenance only: CI verifies and never rewrites. Retain old
+    # fingerprinted copies so older cached HTML still has its exact assets.
+    manifest=read_manifest()
+    retained=set(manifest["retained"])
+    for name in retained:verify_fingerprint(name)
+    # Normalize Windows editor line endings before generating immutable copies.
+    for filename in CSS_SOURCE+[n for n in JS_SOURCE if n!="tour-runtime.js"]+LEGACY_JS:
+        path=safe_path(filename);data=path.read_bytes();normalized=data.replace(b"\r\n",b"\n")
+        if data!=normalized:path.write_bytes(normalized)
+    bundle=ROOT/"tour-runtime.js"
+    check(not bundle.is_symlink(),"symlink denied: tour-runtime.js")
+    bundle.write_bytes(runtime_bytes())
+    current={}
+    for src in SOURCES:
+        data=safe_path(src).read_bytes()
+        name=fingerprint(src,data)
+        dest=ROOT/name
+        check(not dest.is_symlink(),f"symlink denied: {name}")
+        if dest.exists():check(dest.is_file() and dest.read_bytes()==data,f"refuse to overwrite immutable asset: {name}")
+        else:dest.write_bytes(data)
+        current[src]=name;retained.add(name)
+    MANIFEST.write_text(json.dumps({"current":current,"retained":sorted(retained)},indent=2)+"\n",encoding="utf-8")
+    configure()
     for file in PAGES:
         p=safe_path(file); txt=p.read_text(encoding="utf-8")
         def tag(m):
             old=m.group(0)
             attrs=dict(re.findall(r'([\w-]+)="([^"]*)"',old))
-            url=attrs.get("src") if old.startswith("<script") else attrs.get("href") if attrs.get("rel")=="stylesheet" else None
+            is_script=old.startswith("<script")
+            attr="src" if is_script else "href"
+            url=attrs.get(attr) if is_script or attrs.get("rel")=="stylesheet" else None
             if not url:return old
             path,_=local_path(url,file)
+            new=CURRENT[source_for(path)]
+            new_url=("/" if url.startswith("/") else "")+new
+            old=re.sub(r'\b'+attr+r'="[^"]*"',lambda _:attr+'="'+new_url+'"',old,count=1)
             old=re.sub(r'\s+integrity="[^"]*"', "",old)
-            return old[:-1]+' integrity="'+integrity(path)+'">'
+            return old[:-1]+' integrity="'+integrity(new)+'">'
         txt=re.sub(r'<(?:script|link)\b[^>]*>',tag,txt)
-        p.write_text(txt,encoding="utf-8")
+        p.write_bytes(txt.encode("utf-8"))
 class Page(HTMLParser):
     def __init__(self,name):
         super().__init__(convert_charrefs=True)
@@ -66,6 +145,7 @@ class Page(HTMLParser):
             return
         if tag=="script":
             check("src" in a and a.get("src") and "defer" in a,f"{self.name}: inline/non-deferred script")
+            check(a.get("data-cfasync")=="false" and list(a).index("data-cfasync")<list(a).index("src"),f"{self.name}: script not excluded from CDN rewriting")
         for attr in ("src","href"):
             url=a.get(attr)
             if url is None:continue
@@ -82,11 +162,13 @@ class Page(HTMLParser):
                 check(self.csp==1 and self.referrer==1,f"{self.name}: security meta must precede resources")
             if tag=="script" or tag=="link" and a.get("rel")=="stylesheet":
                 check(path in (JS if tag=="script" else CSS),f"{self.name}: unexpected script/style")
+                check(path in CURRENT.values(),f"{self.name}: asset is not current fingerprinted release: {path}")
                 check(a.get("integrity")==integrity(path),f"{self.name}: integrity mismatch for {path}")
             if tag=="link":check(a.get("rel") in {"stylesheet","icon"},f"{self.name}: unexpected link relation")
             if tag=="img":check(path.endswith((".jpg",".png")),f"{self.name}: unexpected image")
     def handle_startendtag(self,tag,attrs):self.handle_starttag(tag,attrs)
 def validate():
+    configure()
     for path in PUBLIC:safe_path(path)
     parsers={}
     for file in PAGES:
@@ -111,7 +193,7 @@ def validate():
     check(expiry is not None,"security.txt expiry missing")
     date=datetime.fromisoformat(expiry.group(1).replace("Z","+00:00"))
     check(date>datetime.now(timezone.utc),"security.txt expired; update reviewed contact and expiry")
-    print(f"PASS: {len(PAGES)} pages, CSP/referrer, SRI, local links, CSS assets, {len(PUBLIC)} allowlisted public files")
+    print(f"PASS: {len(PAGES)} pages, CSP/referrer, SRI, immutable asset fingerprints, local links, CSS assets, {len(PUBLIC)} allowlisted public files")
 def stage(dest):
     check(not dest.exists() and not dest.is_symlink(),"stage output must be a new directory")
     dest.mkdir(parents=True)
