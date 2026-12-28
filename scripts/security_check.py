@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 
 ROOT=Path(__file__).resolve().parent.parent
 PAGES="index.html products.html rulithane.html tour.html quick-tour.html research.html government.html about.html contact.html 404.html".split()
-CSS="styles.css corporate.css product.css tour.css".split()
+CSS="styles.css corporate.css product.css tour.css app-tour.css".split()
 JS="site.js product.js tour-data.js tour.js quick-tour.js".split()
 PUBLIC=set(PAGES+CSS+JS+["logo.png","assets/mission-lab.jpg","assets/research-lab.jpg","CNAME","robots.txt","sitemap.xml",".well-known/security.txt"])
 CSP="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'"

@@ -1,5 +1,5 @@
 # Blackfire static website security release
-## Controls included in V4
+## Controls included in V5
 
 - All ten HTML pages require a restrictive meta Content Security Policy. The
   default is deny; only same-origin scripts, styles and images are allowed.

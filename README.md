@@ -1,5 +1,5 @@
-# Blackfire Systems — Website V4
-## Functional Tester walkthrough + security hardening
+# Blackfire Systems — Website V5
+## Connected Functional Tester product demonstration + security hardening
 
 Static GitHub Pages source. Copy the contents (including hidden .github and
 .well-known folders) into the existing blackfiresystemsllc.github.io repository;
@@ -31,35 +31,67 @@ See SECURITY-HARDENING.md for deployment and account safeguards.
 
 - Home, Products, Research & innovation, Government solutions, About, Contact
 - Rulithane: corporate product description and nine illustrative workspace previews
-- Functional Tester walkthrough: 23 chapters and 88 interactive example actions.
-  Grouped workspaces follow the navigation proposed in the Package 22.3 source-based
-  workflow/UX review; the individual chapters preserve the existing operational
-  sections described there. Visitors can follow the order or freely explore.
+- Functional Tester product demo: seven operational workspaces, a separate
+  Administration utility and Guided Help, with 24 contextual views. Based on
+  the Package 23.1 navigation foundation and the documented underlying workflows.
 - Quick tour: original seven-step fictional lifecycle with a downloadable text summary.
 - 404: recovery link.
 
-The full tour shows scope inspection, development-only Test Data Center, inventory
-and onboarding, benchmark and STIG/ACAS coverage, intake, finding intelligence,
-native findings, procedures, remediation, verification, POA&M, control assessments,
-optional RMF cases, authorization dossiers, monitoring, evidence, eMASS worksheets,
-readiness reports and scoped audit. It is based on Package 22.3 review and Packages
-16–22 testing/upgrade guides, not a live application or exact screen replica.
-The grouped navigation is an illustration of **proposed** Package 23 UX, not a
-claim those UI changes have already shipped. The tester has 52 delegable
-operational permissions in Package 22 when enabled in development; guarded
-operations remain subject to scoped grants, valid state and independent review.
-Protected identity and deployment administration are excluded. Reviewer results
-are labeled as illustrations from a separate authorized actor.
+## V5 review and changes
 
-Both tours are entirely fictional, browser-local and session-only. No real
-upload, login, credential, storage, scanning, script execution, connection to
-Rulithane or eMASS, official risk acceptance or authorization occurs.
-The full role explorer's chapters are self-contained examples; freely jumping
-between them does not actually create or modify records in other workspaces.
-Downloading a completion summary creates a local plain-text file, not an
-actual Rulithane or official export. Concept imagery is illustrative and does
-not depict Blackfire facilities. Rulithane remains in engineering development
-and functional testing.
+V4's separate 23 walkthrough chapters were too repetitive for a public product
+demo and did not maintain linked record state. V5 replaces them with a connected
+application-style workspace: concise dashboard, stable navigation, searchable and
+filterable registers, record details, related records, activity, contextual
+actions, a next-step guide and reset confirmation. The prior corporate design
+and quick tour remain intact.
+
+Use the Command center's next-step guide or freely explore the menu:
+
+1. Assessments: open the staged ACAS sample, map it to the fictional server,
+   and commit. Inspect newly created native observations and retained references.
+2. Findings & remediation: open TRAIN-V-001, use its approved sample
+   procedure and release a package. Record fictional external work.
+3. Verification: attach a sample passing or failing reassessment, submit, and
+   view a separately labeled independent reviewer decision. A failing result
+   cannot be validated. Original observations remain unchanged.
+4. POA&M: create a finding, control or combined plan, complete milestones and
+   attempt technical closure. Required independent evidence/control outcomes
+   must be satisfied first; view the separate reviewer decision.
+5. Reports: review counts, open the Evidence Vault and download a synthetic
+   summary. Reports reflect the current session, including unresolved items.
+6. Explore assets and onboarding, benchmark versions and explicit STIG/ACAS
+   assignments/association review, procedures and correlation, controls, optional
+   RMF case, authorization working documents, monitoring, manual eMASS
+   worksheet previews, scope, Test Data Center and scoped audit.
+
+This is a public **illustrative simulation**, not the actual Rulithane runtime
+or an exact reproduction of all functionality. Package 23.1 is the confirmed
+navigation foundation; the website illustrates connected finding/verification/
+POA&M interaction patterns and does not assert Package 23.2 release or
+production readiness. Protected account, role and deployment administration
+are excluded. Separate reviewer outcomes are fictional and cannot grant real
+permissions or official authorization. The sample controls and procedures
+contain no real rule content, scripts or customer records.
+
+Both tours are entirely fictional, in memory and session-only; refreshing or
+resetting clears them. No real upload, login, credentials, storage, scan,
+execution, network API, external service or official risk acceptance occurs.
+The exports are plain-text sample summaries/references, not actual evidence,
+official eMASS workbooks or authorization artifacts.
+
+## Validation
+
+- Test model: 59 successful state transitions and 18 rejected transitions.
+- DOM contract: all 24 routes, register search and back context, connected
+  assessment-to-finding-to-package-to-verification-to-POA&M, download, help,
+  and reset. A minimal in-memory DOM tests event wiring, not visual rendering.
+- Original quick-tour regression, static CSP/SRI/asset/link validation,
+  public-file staging and HTTP file-availability checks.
+- Full real-browser visual acceptance and deployed GitHub Pages verification
+  still required; no browser executable was available in the preparation
+  environment. Check 1440px desktop, 768px tablet, 390px mobile, 200% zoom,
+  keyboard navigation and real download behavior before publication.
 
 ## Publishing
 
